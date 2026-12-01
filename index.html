@@ -1163,7 +1163,7 @@
           </div>
 
           <p id="plans-payment-note" class="text-xs mt-3" style="color: var(--text-secondary);">
-            After sending 100 ETB, paste the code from your payment message. We check it and activate Pro after approval.
+            We check it and activate Pro after approval.
           </p>
 
         </div>
@@ -2270,7 +2270,7 @@
           planMonthly: "100 ETB for 30 days",
           phonePlaceholder: "09XXXXXXXX",
           accountLabel: "Account number",
-          paymentNote: "After sending 100 ETB, paste the code from your payment message. We check it and activate Pro after approval.",
+          paymentNote: "We check it and activate Pro after approval.",
           payTelebirrTab: "Pay with Telebirr",
           payCbeTab: "Pay with CBE",
           telebirrInstruction: "Open your Telebirr app and send 100 ETB to 0968307581.",
@@ -2702,7 +2702,7 @@
           planMonthly: "ለ30 ቀን 100 ETB",
           phonePlaceholder: "09XXXXXXXX",
           accountLabel: "የሂሳብ ቁጥር",
-          paymentNote: "100 ETB ከላኩ በኋላ ከክፍያ መልእክትዎ ውስጥ ያለውን ቁጥር ይለጥፉ። እኛ እንፈትሻለን፤ ከተፈቀደ በኋላ Pro ይነቃል።",
+          paymentNote: "እኛ እንፈትሻለን፤ ከተፈቀደ በኋላ Pro ይነቃል።",
           payTelebirrTab: "በቴሌብር ይክፈሉ",
           payCbeTab: "በCBE ይክፈሉ",
           telebirrInstruction: "የቴሌብር መተግበሪያዎን ይክፈቱና 100 ETB ወደ 0968307581 ይላኩ።",
@@ -7126,7 +7126,7 @@
         const startIso = a.start_iso || a.start;
         if (startIso) {
           const dt = new Date(startIso);
-          lines.push(lang === "am" ? ethiopianDateTimeStr(dt) : dt.toLocaleString([], { weekday: "short", month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" }));
+          lines.push(lang === "am" ? ethiopianDateTimeStr(dt) : dt.toLocaleString("en-GB", { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" }));
         } else if (a.date) {
           lines.push(a.date + (a.time ? " · " + a.time : ""));
         }
@@ -7139,8 +7139,8 @@
         } else if (d.at) {
           const dt = new Date(Number(d.at));
           lines.push(d.time === ""
-            ? (lang === "am" ? ethiopianDateStr(dt) : dt.toLocaleDateString([], { weekday: "short", month: "short", day: "numeric" })) + " · " + tCard(lang, "ሰዓት የለም", "no time")
-            : (lang === "am" ? ethiopianDateTimeStr(dt) : dt.toLocaleString([], { weekday: "short", month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" })));
+            ? (lang === "am" ? ethiopianDateStr(dt) : dt.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })) + " · " + tCard(lang, "ሰዓት የለም", "no time")
+            : (lang === "am" ? ethiopianDateTimeStr(dt) : dt.toLocaleString("en-GB", { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" })));
         }
         if (d.place) lines.push(d.place);
       } else if (a.type === "add_ledger_entry") {
@@ -7150,7 +7150,7 @@
         if (d.person) lines.push(tCard(lang, "ሰው፦ ", "Person: ") + d.person);
         if (d.at) {
           const dt = new Date(Number(d.at));
-          lines.push(lang === "am" ? ethiopianDateStr(dt) : dt.toLocaleDateString([], { weekday: "short", month: "short", day: "numeric" }));
+          lines.push(lang === "am" ? ethiopianDateStr(dt) : dt.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }));
         }
       } else if (a.type === "delete_history") {
         const whatLabel = { ledger: tCard(lang, "የገንዘብ መዝገቦች", "My Money records"),
