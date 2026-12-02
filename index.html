@@ -563,7 +563,7 @@
         </button>
 
         <div class="flex-1 flex items-center justify-center">
-          
+          <span id="chat-trial-note" class="text-xs hidden truncate px-2" style="color: var(--text-secondary);"></span>
         </div>
 
         <button id="btn-top-new-chat" type="button" aria-label="New chat" title="New chat"
@@ -1117,11 +1117,12 @@
         <div class="ask-card mb-6">
           <div class="grid grid-cols-[1fr_72px_72px] items-center px-4 py-3.5 text-xs font-semibold" style="color: var(--text-secondary);">
             <span id="plans-col-feature">Feature</span>
-            <span id="plans-col-free" class="text-center">3-Day Free Trial</span>
-            <span id="plans-col-pro" class="text-center text-[10px] leading-tight">Pro — 100 ETB for 30 days</span>
+            <span id="plans-col-free" class="text-center">Trial · 3 days</span>
+            <span id="plans-col-pro" class="text-center text-[10px] leading-tight">Pro · 30 days</span>
           </div>
           <div class="ask-divider"></div>
           <div id="plans-table-body"></div>
+          <p id="plans-trial-note" class="text-xs mt-1 px-4 pb-3 text-center" style="color: var(--text-secondary);">When the trial ends, everything stops until you get Pro.</p>
         </div>
 
         <div class="mt-auto flex flex-col items-center text-center pt-2">
@@ -2149,7 +2150,13 @@
         tipPrompts: [
           { label: "Record money in", prompt: "Record money in: " },
           { label: "Who owes me money?", prompt: "Who owes me money, and how much? " },
-          { label: "Record money out", prompt: "Record money out: " }
+          { label: "Record money out", prompt: "Record money out: " },
+          { label: "Set a reminder", prompt: "Remind me " },
+          { label: "Set an appointment", prompt: "Set an appointment " },
+          { label: "Check my email", prompt: "Show me my emails " },
+          { label: "Write a CV or application draft", prompt: "Write a CV or an application draft: " },
+          { label: "Show my money in Google Sheets", prompt: "Show my money in Google Sheets " },
+          { label: "Send my summary to Telegram", prompt: "Send my summary to Telegram " }
         ],
         accountLabel: "Account",
         workspace: "Workspace",
@@ -2240,7 +2247,7 @@
             { q: "Can Ridata write an application draft or a CV?", a: "Yes. Tell Ridata what you want to apply for, or say 'write my CV'. Pro users can make 10 drafts a month. Trial users can make 2 drafts in total. Your first CV is free; after that, each CV counts as one draft. Ridata never invents jobs, dates, or achievements. If a detail is missing, it leaves a blank for you to fill in." },
             { q: "Can Ridata read my Gmail or find my files?", a: "Yes. Ask about an email or a file, and your phone reads it through your own Google account. Your Google sign-in stays on your phone; our server never holds it. Our server does not save your emails or files." },
             { q: "How much does Pro cost?", a: "100 ETB for 30 days." },
-            { q: "How do I pay?", a: "Send 100 ETB to Telebirr 0968307581 or CBE 1000660815547. Then paste the code from your payment message on the Plans page and tap Confirm Payment. We check payments manually and activate Pro after verification." },
+            { q: "How do I pay?", a: "Send 100 ETB to Telebirr 0968307581 or CBE 1000660815547. Then paste the code from your payment message on the Plans page and tap Submit Payment for Approval. We check payments manually and activate Pro after verification." },
             { q: "Can Ridata guarantee accuracy?", a: "No. Voice input and AI can misunderstand numbers or names. Always check important amounts, debts, and totals before you rely on them." },
             { q: "How do I delete my data?", a: "Open Account > Privacy center > Delete my account. This erases the data stored on this phone." }
           ]
@@ -2253,6 +2260,9 @@
           colFeature: "Feature",
           colFree: "3-Day Free Trial",
           colPro: "Pro",
+          colFreeTable: "Trial · 3 days",
+          colProTable: "Pro · 30 days",
+          trialEndsNote: "When the trial ends, everything stops until you get Pro.",
           rows: [
             { feature: "Chat with Ridata", free: true, pro: true },
             { feature: "Voice input", free: true, pro: true },
@@ -2273,8 +2283,8 @@
           paymentNote: "We check it and activate Pro after approval.",
           payTelebirrTab: "Pay with Telebirr",
           payCbeTab: "Pay with CBE",
-          telebirrInstruction: "Open your Telebirr app and send 100 ETB to 0968307581.",
-          cbeInstruction: "Open your CBE app and transfer 100 ETB to 1000660815547.",
+          telebirrInstruction: "Open your Telebirr app and send 100 ETB to the number below.",
+          cbeInstruction: "Open your CBE app and transfer 100 ETB to the number below.",
           telebirrTxnInstruction: "Once you have paid, paste the code from your payment message:",
           cbeTxnInstruction: "Once you have paid, paste the code from your payment message:",
           telebirrTxnPlaceholder: "Paste the code here",
@@ -2352,9 +2362,9 @@
         },
         privacyCenter: {
           storeTitle: "What we store on this phone",
-          storeBody: "Your chats, your AI key, and any problem reports. They stay on this phone.",
+          storeBody: "Your chats, your money and reminders, and any problem reports. They stay on this phone.",
           sentTitle: "What is sent to the AI assistant",
-          sentBody: "Only the messages you write when you ask a question, plus any photo or file you attach to them.",
+          sentBody: "The messages you write when you ask a question, plus any photo or file you attach to them — and your money records, reminders, remembered facts and remembered sheets, so it can answer about them.",
           choicesTitle: "Your choices",
           deleteChats: "Delete all my chats",
           deleteAccount: "Delete my account",
@@ -2477,7 +2487,7 @@
         },
         comingSoonTitle: "Coming soon",
         subDescriptions: {
-          images: "Create and edit everyday images directly from your phone. Coming soon.",
+          images: "Create and edit everyday images directly from your phone.",
           library: "Your saved notes, translations, and useful guides in one place. Coming soon.",
           explore: "Discover helpful prompts for money, debts, appointments, and reminders. Coming soon."
         },
@@ -2581,7 +2591,13 @@
         tipPrompts: [
           { label: "የሚገባ ገንዘብ መዝግብ", prompt: "የሚገባ ገንዘብ መዝግብ፦ " },
           { label: "ማን ዕዳ አለበት?", prompt: "ማን ምን ያህል ዕዳ አለበት? " },
-          { label: "የሚወጣ ገንዘብ መዝግብ", prompt: "የሚወጣ ገንዘብ መዝግብ፦ " }
+          { label: "የሚወጣ ገንዘብ መዝግብ", prompt: "የሚወጣ ገንዘብ መዝግብ፦ " },
+          { label: "ማስታወሻ አስቀምጥ", prompt: "ማስታወሻ አስቀምጥ፦ " },
+          { label: "ቀጠሮ አስቀምጥ", prompt: "ቀጠሮ አስቀምጥ፦ " },
+          { label: "ኢሜይል አንብብ", prompt: "ኢሜይል አንብብ፦ " },
+          { label: "CV ወይም የማመልከቻ ረቂቅ ጻፍ", prompt: "CV ወይም የማመልከቻ ረቂቅ ጻፍ፦ " },
+          { label: "Google Sheets አሳይ", prompt: "Google Sheets አሳይ፦ " },
+          { label: "ማጠቃለያ ወደ ቴሌግራም ላክ", prompt: "ማጠቃለያ ወደ ቴሌግራም ላክ፦ " }
         ],
         accountLabel: "መለያ",
         workspace: "የሥራ ቦታ",
@@ -2672,7 +2688,7 @@
             { q: "ርዳታ የማመልከቻ ረቂቅ ወይም CV መጻፍ ይችላል?", a: "አዎ። ምን ማመልከት እንደሚፈልጉ ይንገሩት ወይም 'CV ጻፍልኝ' ይበሉ። የPro ተጠቃሚዎች በወር 10 ረቂቆች መሥራት ይችላሉ። የሙከራ ተጠቃሚዎች በድምሩ 2 ረቂቆች ብቻ መሥራት ይችላሉ። የመጀመሪያ CVዎ ነጻ ነው፤ ከዚያ በኋላ እያንዳንዱ CV እንደ አንድ ረቂቅ ይቆጠራል። Ridata ያልነበረ ሥራ፣ ቀን ወይም ስኬት በፍጹም አይጽፍም። አንድ ዝርዝር ከጠፋ እርስዎ እንዲሞሉት ባዶ ቦታ ይተዋል።" },
             { q: "ርዳታ Gmailዬን ማንበብ ወይም ፋይሎቼን ማግኘት ይችላል?", a: "አዎ። ስለ ኢሜይል ወይም ፋይል ጠይቁ፤ ስልክዎ በራስዎ የGoogle መለያ ያነባል። የGoogle መግቢያዎ በስልክዎ ላይ ይቀመጣል፤ አገልጋያችን በፍጹም አይይዘውም። አገልጋያችን ኢሜይሎችዎን ወይም ፋይሎችዎን አያስቀምጥም።" },
             { q: "Pro ምን ያህል ያስከፍላል?", a: "ለ30 ቀን 100 ETB።" },
-            { q: "እንዴት እከፍላለሁ?", a: "100 ETB ወደ ቴሌብር 0968307581 ወይም CBE 1000660815547 ይላኩ። ከዚያም ከክፍያ መልእክትዎ ውስጥ ያለውን ቁጥር በዕቅዶች ገጽ ይለጥፉና «ክፍያ አረጋግጥ» ይጫኑ። ክፍያዎችን በእጅ እናረጋግጣለን፤ ማረጋገጫው ከተጠናቀቀ በኋላ Pro ይነቃል።" },
+            { q: "እንዴት እከፍላለሁ?", a: "100 ETB ወደ ቴሌብር 0968307581 ወይም CBE 1000660815547 ይላኩ። ከዚያም ከክፍያ መልእክትዎ ውስጥ ያለውን ቁጥር በዕቅዶች ገጽ ይለጥፉና «ክፍያ ለማጽደቅ ላክ» ይጫኑ። ክፍያዎችን በእጅ እናረጋግጣለን፤ ማረጋገጫው ከተጠናቀቀ በኋላ Pro ይነቃል።" },
             { q: "ርዳታ ትክክለኛነቱን ዋስትና ይሰጣል?", a: "አይሰጥም። ድምፅና AI ቁጥሮችንና ስሞችን ሊሳሳቱ ይችላሉ። አስፈላጊ መጠኖች፣ ዕዳና ጠቅላላ ከመተማመንዎ በፊት ያረጋግጡ።" },
             { q: "መረጃዬን እንዴት እሰርዛለሁ?", a: "መለያ > የግላዊነት ማዕከል > መለያዬን ሰርዝ ይጫኑ። ይህ በዚህ ስልክ ላይ ያለውን መረጃ ይሰርዛል።" }
           ]
@@ -2680,11 +2696,14 @@
         plansScreen: {
           comingSoon: "በቅርብ ቀን",
           proBadge: "PRO",
-          title: "የ ርዳታ እቅዶች",
+          title: "የርዳታ እቅዶች",
           subtitle: "ለ3 ቀናት ሙሉ መዳረሻ በነጻ። ከዚያ በኋላ Pro ለ30 ቀን 100 ETB ነው፤ ከታች ላሉት ሁሉ ያካትታል።",
           colFeature: "አገልግሎት",
           colFree: "የ3 ቀን ነፃ ሙከራ",
           colPro: "ፕሮ",
+          colFreeTable: "ሙከራ · 3 ቀን",
+          colProTable: "ፕሮ · 30 ቀን",
+          trialEndsNote: "ሙከራው ሲያልቅ ሁሉም ይቆማል፤ Pro እስካልገዙ ድረስ።",
           rows: [
             { feature: "ከርዳታ ጋር ውይይት", free: true, pro: true },
             { feature: "የድምፅ ግብዓት", free: true, pro: true },
@@ -2705,8 +2724,8 @@
           paymentNote: "እኛ እንፈትሻለን፤ ከተፈቀደ በኋላ Pro ይነቃል።",
           payTelebirrTab: "በቴሌብር ይክፈሉ",
           payCbeTab: "በCBE ይክፈሉ",
-          telebirrInstruction: "የቴሌብር መተግበሪያዎን ይክፈቱና 100 ETB ወደ 0968307581 ይላኩ።",
-          cbeInstruction: "የCBE መተግበሪያዎን ይክፈቱና 100 ETB ወደ 1000660815547 ያስተላልፉ።",
+          telebirrInstruction: "የቴሌብር መተግበሪያዎን ይክፈቱና 100 ETB ይላኩ።",
+          cbeInstruction: "የCBE መተግበሪያዎን ይክፈቱና 100 ETB ያስተላልፉ።",
           telebirrTxnInstruction: "ከከፈሉ በኋላ ከክፍያ መልእክትዎ ውስጥ ያለውን ቁጥር ይለጥፉ፦",
           cbeTxnInstruction: "ከከፈሉ በኋላ ከክፍያ መልእክትዎ ውስጥ ያለውን ቁጥር ይለጥፉ፦",
           telebirrTxnPlaceholder: "ቁጥሩን እዚህ ይለጥፉ",
@@ -2784,9 +2803,9 @@
         },
         privacyCenter: {
           storeTitle: "በዚህ ስልክ ላይ የምናስቀምጠው",
-          storeBody: "ውይይቶችዎ፣ የ AI ቁልፍዎ እና የላኳቸው የችግር ሪፖርቶች። በዚህ ስልክ ላይ ብቻ ይቀመጣሉ።",
+          storeBody: "ውይይቶችዎ፣ ገንዘብዎ እና ማስታወሻዎችዎ፣ እና የላኳቸው የችግር ሪፖርቶች። በዚህ ስልክ ላይ ብቻ ይቀመጣሉ።",
           sentTitle: "ወደ AI ረዳቱ የሚላከው",
-          sentBody: "ጥያቄ ሲጠይቁ የሚጽፏቸው መልእክቶች ብቻ፣ ከነሱ ጋር ያያያዟቸው ፎቶዎች ወይም ፋይሎች ካሉ እነሱም።",
+          sentBody: "ጥያቄ ሲጠይቁ የሚጽፏቸው መልእክቶች፣ ከነሱ ጋር ያያያዟቸው ፎቶዎች ወይም ፋይሎች ካሉ እነሱም — እና ገንዘብዎ፣ ማስታወሻዎችዎ፣ ማስታወሻዎ እና Google Sheetsዎም፣ መልስ እንዲሰጥ።",
           choicesTitle: "የእርስዎ ምርጫዎች",
           deleteChats: "ሁሉንም ውይይቶቼን አጥፋ",
           deleteAccount: "መለያዬን አጥፋ",
@@ -2824,7 +2843,7 @@
           chatDeleted: "ውይይቱ ጠፍቷል"
         },
         guest: "እንግዳ",
-        connectors: "Connectors",
+        connectors: "ግንኙነቶች",
         noSettingsFound: "ምንም ቅንብር አልተገኘም",
         connectorsScreen: {
           intro: "የGoogle መለያዎን ያገናኙ፤ ሪዳታ ሰንጠረዦችንና ሰነዶችን በGoogle Drive ውስጥ ይፈጥራል፤ ኢሜይልችንም ያነባል እና ይልካል፤ ማስታወሻዎችዎን እና ቀጠሮዎችዎንም ወደ Google Calendar ይጨምራል።",
@@ -2909,7 +2928,7 @@
         },
         comingSoonTitle: "በቅርብ ቀን",
         subDescriptions: {
-          images: "በቀጥታ ከስልክዎ ምስሎችን ይፍጠሩ እና ያስተካክሉ። በቅርብ ቀን ይጀምራል።",
+          images: "በቀጥታ ከስልክዎ ምስሎችን ይፍጠሩ እና ያስተካክሉ።",
           library: "የተቀመጡ ማስታወሻዎችዎን እና ትርጉሞችዎን በአንድ ቦታ ያግኙ። በቅርብ ቀን።",
           explore: "ለገንዘብ፣ ዕዳ፣ ቀጠሮና ማስታወሻ ጠቃሚ ጥያቄዎችን ያግኙ። በቅርብ ቀን።"
         },
@@ -2957,7 +2976,11 @@
     }
     let currentScreen = "chat";
     let previousScreenBeforePlans = "chat";
-    let previousScreenBeforeConnectorsEmail = "account";
+    // One "previous screen" each for Connectors and Email: the two screens
+    // share one variable before, so Back from Email pointed at Connectors
+    // and Back from Connectors at Email, and the two looped forever.
+    let previousScreenBeforeConnectors = "account";
+    let previousScreenBeforeEmail = "chat";
     let currentSubScreenKey = null;
     let selectedActionChatId = null;
     let isGenerating = false;
@@ -3166,15 +3189,15 @@
       const history = msgs.slice(-10).map(m => ({ role: m.role === "user" ? "user" : "model", text: String((m.role === "user" && m.transcript) || m.text) }));
       const ledger = ledgerRead(LS_LEDGER).slice(-3000).map(e => ({
         id: e.id, type: e.type, amount: e.amount, person: e.person || "",
-        note: stripPhones(e.note), category: e.category || "", purpose: e.purpose || "", at: e.at,
-        phone: e.phone || ""
+        note: stripPhones(e.note), category: e.category || "", purpose: e.purpose || "", at: e.at
       }));
-      // The phone field travels with the entry so the server can keep it;
-      // phone numbers inside free text are still stripped and stay here.
+      // Phone numbers stay on this phone: they are never sent to the server.
+      // The number is kept in the saved entry so the user can call the
+      // person from it; phone numbers inside free text are stripped too.
       const reminders = ledgerRead(LS_REMINDERS).slice(-500).map(r => ({
         id: r.id, text: stripPhones(r.text), at: r.at, done: !!r.done, kind: r.kind || "reminder",
         place: r.place || "", repeat: r.repeat || "none", nodate: !!r.nodate,
-        phone: r.phone || "", person: r.person || "",
+        person: r.person || "",
         ...(r.time !== undefined ? { time: r.time } : {})
       }));
       return { message: userText, device_id: getDeviceId(), history, ledger, reminders, sheets: sheetsRead(), memory: memoryRead(), telegram_chat_id: telegramChatRead(), telegram_contacts: telegramContactsRead(), connectors: { sheets: googleConnected(), docs: googleConnected(), gmail: googleConnected(), calendar: googleConnected(), drive: googleConnected() && driveScopeGranted() } };
@@ -3550,7 +3573,7 @@
         const response = await fetch(TTS_ENDPOINT, {
           method: "POST",
           headers: ridataHeaders({ "Content-Type": "application/json" }),
-          body: JSON.stringify({ text }),
+          body: JSON.stringify({ text, device_id: getDeviceId() }),
           signal: controller.signal
         });
         if (!response.ok) throw new Error("HTTP " + response.status);
@@ -3757,6 +3780,7 @@
         handleEl.classList.add("hidden");
       }
       document.getElementById("lbl-account-section").textContent = dict.accountLabel;
+      document.getElementById("btn-sidebar-avatar").setAttribute("aria-label", dict.accountLabel);
       document.getElementById("lbl-workspace").textContent = dict.workspace;
       document.getElementById("val-workspace").textContent = dict.workspaceValue;
       document.getElementById("lbl-account-upgrade").textContent = dict.upgradePlan;
@@ -3773,6 +3797,11 @@
       document.getElementById("lbl-about").textContent = dict.about;
       document.getElementById("lbl-report-bug").textContent = dict.reportBug;
       document.getElementById("lbl-logout").textContent = dict.logout;
+      // A Guest who never signed in has nothing to log out of: hide the
+      // button instead of offering a wipe that does nothing. Anyone with
+      // a profile name or a Google sign-in still sees it.
+      const isGuest = !getSignedInEmail() && !(state.user.name && state.user.name.trim());
+      document.getElementById("btn-logout").classList.toggle("hidden", isGuest);
       document.getElementById("lbl-delete-account").textContent = (T[state.lang] || T.en).privacyCenter.deleteAccount;
       document.getElementById("input-search-settings").placeholder = dict.searchSettings;
 
@@ -3798,8 +3827,9 @@
       document.getElementById("plans-main-title").textContent = dict.plansScreen.title;
       document.getElementById("plans-main-subtitle").textContent = dict.plansScreen.subtitle;
       document.getElementById("plans-col-feature").textContent = dict.plansScreen.colFeature;
-      document.getElementById("plans-col-free").textContent = dict.plansScreen.colFree;
-      document.getElementById("plans-col-pro").textContent = dict.plansScreen.colPro;
+      document.getElementById("plans-col-free").textContent = dict.plansScreen.colFreeTable;
+      document.getElementById("plans-col-pro").textContent = dict.plansScreen.colProTable;
+      document.getElementById("plans-trial-note").textContent = dict.plansScreen.trialEndsNote;
       renderPayLabels();
       document.getElementById("plans-payment-note").textContent = dict.plansScreen.paymentNote;
       checkProRenewal();
@@ -4240,13 +4270,28 @@
       const all = [...state.chats].sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
       const list = all.filter(c => !q || (c.title || "").toLowerCase().includes(q) ||
         (c.messages || []).some(m => (m.text || "").toLowerCase().includes(q)));
-      if (list.length === 0) {
+      // The chat open right now is not saved yet (no message sent): it is
+      // not in state.chats, so list it anyway — otherwise a new user sees
+      // "No saved chats yet" while looking at their current chat.
+      const showCurrent = !q && !state.activeChatId;
+      if (list.length === 0 && !showCurrent) {
         const empty = document.createElement("p");
         empty.className = "text-sm py-6 text-center";
         empty.style.color = "var(--text-secondary)";
         empty.textContent = all.length === 0 ? dict.myChats.empty : dict.myChats.noResults;
         container.appendChild(empty);
         return;
+      }
+      if (showCurrent) {
+        const row = document.createElement("div");
+        row.className = "ask-card flex items-center justify-between pl-4 pr-1.5 py-1.5";
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "flex-1 min-w-0 text-left py-2 pr-2";
+        btn.innerHTML = `<div class="text-[15px] font-medium truncate" style="color: var(--text-primary);">${escapeHtml(dict.newChat)}</div>`;
+        btn.addEventListener("click", () => { closeSidebar(); navigateTo("chat"); renderChatThread(); });
+        row.appendChild(btn);
+        container.appendChild(row);
       }
       list.forEach(chat => {
         const row = document.createElement("div");
@@ -4593,7 +4638,7 @@
       document.getElementById("sidebar-overlay").classList.remove("open");
     }
 
-    function navigateTo(screen, subKey = null) {
+    function navigateTo(screen, subKey = null, isBack = false) {
       setTypeMenu(false);
       setCategoryMenu(false);
       if (["shop", "reminders", "appointments"].includes(screen) && !isProActive()) screen = "plans";
@@ -4602,8 +4647,16 @@
       }
       // Connectors and Email are opened from Settings (or the sidebar):
       // remember where we came from so Back goes there, like Plans does.
-      if ((screen === "connectors" || screen === "email") && currentScreen !== screen) {
-        previousScreenBeforeConnectorsEmail = currentScreen;
+      // Back navigations never update these: if they did, Back from Email
+      // would point at Connectors and Back from Connectors at Email, and
+      // the two screens would loop forever.
+      if (!isBack) {
+        if (screen === "connectors" && currentScreen !== "connectors") {
+          previousScreenBeforeConnectors = currentScreen;
+        }
+        if (screen === "email" && currentScreen !== "email") {
+          previousScreenBeforeEmail = currentScreen;
+        }
       }
       currentScreen = screen;
       currentSubScreenKey = subKey;
@@ -5268,7 +5321,7 @@
       return date + " · " + h12 + ":" + mm + " " + (h < 12 ? "AM" : "PM");
     }
 
-    function resetLedgerData() { ledgerEntries = []; ledgerReminders = []; }
+    function resetLedgerData() { ledgerEntries = []; ledgerReminders = []; alarmFired = new Set(); try { appStore.removeItem(LS_ALARM_FIRED); } catch (e) {} }
 
     function ledgerSum(type) {
       return ledgerRound(ledgerEntries.filter(e => e.type === type).reduce((s, e) => s + e.amount, 0));
@@ -5488,6 +5541,7 @@
       const r = ledgerReminders.find(x => x.id === id);
       if (!r) return;
       r.done = !r.done;
+      if (!r.done) alarmFiredRemove(r.id);   // un-done: it may ring again
       ledgerWrite(LS_REMINDERS, ledgerReminders);
       renderRemindersTab();
     }
@@ -5965,7 +6019,7 @@
     function ledgerConfirmDelete(id) {
       const t = ltx();
       const e = ledgerEntries.find(x => x.id === id);
-      const when = e && e.at ? (state.lang === "am" ? ethiopianDateStr(new Date(e.at)) : new Date(e.at).toLocaleDateString("en-GB")) : "";
+      const when = e && e.at ? (state.lang === "am" ? ethiopianDateStr(new Date(e.at)) : new Date(e.at).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })) : "";
       openConfirmDialog({
         title: t.deleteEntryTitle,
         message: e ? [ledgerMoney(e.amount), e.person || "", when].filter(Boolean).join(" · ") : "",
@@ -6058,7 +6112,7 @@
         place, phone, repeat, time: time || "", nodate, person };
       if (editingReminderId) {
         const old = ledgerReminders.find(x => x.id === editingReminderId);
-        if (old) Object.assign(old, entry, { id: editingReminderId, done: false });
+        if (old) { Object.assign(old, entry, { id: editingReminderId, done: false }); alarmFiredRemove(editingReminderId); }   // edited: it may ring again at its new time
       } else {
         ledgerReminders.push({ id: ledgerNewId(), done: false, ...entry });
       }
@@ -6545,7 +6599,12 @@
     function sheetCell(v) {
       const t = String(v == null ? "" : v);
       const wrap = { userEnteredFormat: { wrapStrategy: "WRAP" } };
-      if (/^-?\d+(\.\d+)?$/.test(t.trim()) && t.trim().length < 16) return Object.assign({ userEnteredValue: { numberValue: Number(t) } }, wrap);
+      const trimmed = t.trim();
+      // A digit string with a leading zero is a code or a phone number, not
+      // an amount: store it as text, or Sheets drops the zero (0968307581
+      // would become 968307581). A plain 0 or 0.5 is still a number.
+      const isNumber = /^-?\d+(\.\d+)?$/.test(trimmed) && trimmed.length < 16 && !/^-?0\d/.test(trimmed);
+      if (isNumber) return Object.assign({ userEnteredValue: { numberValue: Number(trimmed) } }, wrap);
       return Object.assign({ userEnteredValue: { stringValue: t } }, wrap);
     }
 
@@ -7126,7 +7185,7 @@
         const startIso = a.start_iso || a.start;
         if (startIso) {
           const dt = new Date(startIso);
-          lines.push(lang === "am" ? ethiopianDateTimeStr(dt) : dt.toLocaleString("en-GB", { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" }));
+          lines.push(lang === "am" ? ethiopianDateTimeStr(dt) : dt.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }) + ", " + dt.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit", hour12: true }));
         } else if (a.date) {
           lines.push(a.date + (a.time ? " · " + a.time : ""));
         }
@@ -7140,13 +7199,13 @@
           const dt = new Date(Number(d.at));
           lines.push(d.time === ""
             ? (lang === "am" ? ethiopianDateStr(dt) : dt.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })) + " · " + tCard(lang, "ሰዓት የለም", "no time")
-            : (lang === "am" ? ethiopianDateTimeStr(dt) : dt.toLocaleString("en-GB", { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" })));
+            : (lang === "am" ? ethiopianDateTimeStr(dt) : dt.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }) + ", " + dt.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit", hour12: true })));
         }
         if (d.place) lines.push(d.place);
       } else if (a.type === "add_ledger_entry") {
         const d = a.data || {};
         if (d.type) lines.push(tCard(lang, "ዓይነት፦ ", "Type: ") + (lang === "am" ? (ENTRY_TYPE_AM[d.type] || d.type) : d.type));
-        if (d.amount) lines.push(tCard(lang, "መጠን፦ ", "Amount: ") + d.amount + " " + tCard(lang, "ETB", "ETB"));
+        if (d.amount) lines.push(tCard(lang, "መጠን፦ ", "Amount: ") + ledgerMoney(d.amount));
         if (d.person) lines.push(tCard(lang, "ሰው፦ ", "Person: ") + d.person);
         if (d.at) {
           const dt = new Date(Number(d.at));
@@ -7323,7 +7382,7 @@
                 else if (f.mimeType === "application/vnd.google-apps.spreadsheet") fileUrl = "https://docs.google.com/spreadsheets/d/" + id + "/export?format=pdf";
                 else if (f.mimeType === "application/vnd.google-apps.presentation") fileUrl = "https://docs.google.com/presentation/d/" + id + "/export/pdf";
                 else fileUrl = "https://drive.google.com/uc?export=download&id=" + encodeURIComponent(id);
-                const sendRes = await fetch(SEND_TELEGRAM_FILE_ENDPOINT, { method: "POST", headers: ridataHeaders({ "Content-Type": "application/json" }), body: JSON.stringify({ chat_id: chatId, file_url: fileUrl, caption: f.name || fileName }) });
+                const sendRes = await fetch(SEND_TELEGRAM_FILE_ENDPOINT, { method: "POST", headers: ridataHeaders({ "Content-Type": "application/json" }), body: JSON.stringify({ device_id: getDeviceId(), chat_id: chatId, file_url: fileUrl, caption: f.name || fileName }) });
                 const sendData = sendRes.ok ? await sendRes.json() : null;
                 if (sendData && sendData.ok === true) sent = true;
                 else failReason = "sendfailed";
@@ -7337,7 +7396,7 @@
             text: sent ? tAm("ወደ " + person + " በቴሌግራም ተልኳል ✓", "Sent to " + person + " on Telegram ✓")
               : failReason === "notfound" ? tAm("በGoogle Drive ውስጥ '" + fileName + "' የሚል ፋይል ማግኘት አልቻልኩም።", "I could not find a file named '" + fileName + "' in your Google Drive.")
               : failReason === "notshared" ? tAm("መላክ አልቻልኩም፦ ያ ፋይል አልተጋራም። በመጀመሪያ በGoogle Drive ውስጥ 'Anyone with the link' አድርገው ያጋሩት፣ ከዚያ እንደገና ጠይቁኝ።", "I could not send it: that file is not shared. In Google Drive, share it with 'Anyone with the link' first, then ask me again.")
-              : failReason === "connect" ? tAm("ፋይል ለመላክ መጀመሪያ Google ያገናኙ፤ Connectors ይክፈቱ።", "To send a file, connect Google first. Open Connectors.")
+              : failReason === "connect" ? tAm("ፋይል ለመላክ መጀመሪያ Google ያገናኙ፤ ግንኙነቶች ይክፈቱ።", "To send a file, connect Google first. Open Connectors.")
               : failReason === "drivenotgranted" ? (tAm("Drive መዳረሻ አልተፈቀደም፤ ፋይሉን መላክ አልተቻለም። ሌሎቹ ሁሉ ይሰራሉ።", "Drive access was not allowed, so I could not send the file. Everything else still works."))
               : tAm("ወደ " + person + " በቴሌግራም መላክ አልቻልኩም። ሰውየው መጀመሪያ ለቦቱ መልእክት መላኩን እና የቻት መታወቂያው ትክክል መሆኑን ያረጋግጡ፤ ከዚያ እንደገና ይሞክሩ።", "I could not send it to " + person + " on Telegram. Check that the person messaged the bot first and that the chat id is right, then try again.") });
         } else if (inner.type === "append_to_google_sheet") {
@@ -7350,7 +7409,7 @@
           applyServerActions({ actions: [inner] });
           const d = inner.data || {};
           chat.messages.push({ id: newMsgId(), role: "model",
-            text: tAm("ተቀምጧል፦ ", "Saved: ") + (d.type || "") + " · " + (d.amount || "") + " " + tAm("ETB", "ETB") + (d.person ? " · " + d.person : "") });
+            text: tAm("ተቀምጧል፦ ", "Saved: ") + (state.lang === "am" ? (ENTRY_TYPE_AM[d.type] || d.type || "") : (d.type || "")) + " · " + (d.amount || "") + " " + tAm("ETB", "ETB") + (d.person ? " · " + d.person : "") });
         } else if (inner.type === "add_reminder" || inner.type === "set_appointment") {
           applyServerActions({ actions: [inner] });
           const d = inner.data || {};
@@ -7654,7 +7713,7 @@
             try { await requestGoogleToken(); }
             catch (e) {
               chat.messages.push({ id: newMsgId(), role: "model",
-                text: tAm("ኢሜይል ለማንበብ መጀመሪያ Google ያገናኙ፤ Connectors ይክፈቱ።", "To use Gmail, connect Google first. Open Connectors.") });
+                text: tAm("ኢሜይል ለማንበብ መጀመሪያ Google ያገናኙ፤ ግንኙነቶች ይክፈቱ።", "To use Gmail, connect Google first. Open Connectors.") });
               continue;
             }
           }
@@ -7763,7 +7822,7 @@
             try { await requestGoogleToken(); }
             catch (e) {
               chat.messages.push({ id: newMsgId(), role: "model",
-                text: tAm("ሉህ ለማንበብ መጀመሪያ Google ያገናኙ፤ Connectors ይክፈቱ።", "To read a sheet, connect Google first. Open Connectors.") });
+                text: tAm("ሉህ ለማንበብ መጀመሪያ Google ያገናኙ፤ ግንኙነቶች ይክፈቱ።", "To read a sheet, connect Google first. Open Connectors.") });
               continue;
             }
           }
@@ -7814,7 +7873,7 @@
       if (!googleConnected()) {
         try { await requestGoogleToken(); }
         catch (e) {
-          const m = tAm("ፋይል ለማግኘት መጀመሪያ Google ያገናኙ፤ Connectors ይክፈቱ።", "To find a file, connect Google first. Open Connectors.");
+          const m = tAm("ፋይል ለማግኘት መጀመሪያ Google ያገናኙ፤ ግንኙነቶች ይክፈቱ።", "To find a file, connect Google first. Open Connectors.");
           if (replyMsg) { replyMsg.text = m; try { renderChatThread(); } catch (e) {} } else chat.messages.push({ id: newMsgId(), role: "model", text: m });
           return;
         }
@@ -7898,7 +7957,7 @@
 
     async function sendTelegramSummary(chatId, text) {
       try {
-        const res = await fetch(SEND_TELEGRAM_ENDPOINT, { method: "POST", headers: ridataHeaders({ "Content-Type": "application/json" }), body: JSON.stringify({ chat_id: chatId, text: text }) });
+        const res = await fetch(SEND_TELEGRAM_ENDPOINT, { method: "POST", headers: ridataHeaders({ "Content-Type": "application/json" }), body: JSON.stringify({ device_id: getDeviceId(), chat_id: chatId, text: text }) });
         if (!res.ok) return false;
         const data = await res.json();
         return data && data.ok === true;
@@ -7927,11 +7986,13 @@
             show(tAm("ማጠቃለያ ወደ ቴሌግራም ለመላክ መጀመሪያ የቴሌግራም ቻት መታወቂያዎን ንገሩኝ። በቴሌግራም @userinfobot በመላክ ማግኘት ይችላሉ።", "To send a summary to Telegram, tell me your Telegram chat id first. You can find it by messaging @userinfobot on Telegram."));
             continue;
           }
-          if (!googleConnected()) {
-            show(tAm("ማጠቃለያዎን ለመሰብሰብ መጀመሪያ Google ያገናኙ፤ Connectors ይክፈቱ።", "To collect your summary, connect Google first. Open Connectors."));
-            continue;
-          }
-          const token = googleAuth.token;
+          // The money totals and reminders are local and need no Google.
+          // Only the calendar, sheets, Drive and Gmail parts need it: when
+          // Google is not connected those parts are marked "not_connected"
+          // below, so the summary says so instead of pretending there
+          // was nothing to show.
+          const googleOn = googleConnected();
+          const token = googleOn ? googleAuth.token : null;
           // Calendar: today's and tomorrow's events (local days on this phone).
           const nowLocal = new Date();
           const dayStart = (d) => new Date(d.getFullYear(), d.getMonth(), d.getDate(), 0, 0, 0);
@@ -7939,7 +8000,9 @@
           const tomorrowKey = dayStart(new Date(nowLocal.getFullYear(), nowLocal.getMonth(), nowLocal.getDate() + 1)).toDateString();
           let calendarEvents = [];
           let calendarError = false;
-          try {
+          if (!googleOn) {
+            calendarError = "not_connected";
+          } else try {
             const timeMin = dayStart(nowLocal).toISOString();
             const timeMax = new Date(nowLocal.getFullYear(), nowLocal.getMonth(), nowLocal.getDate() + 2, 0, 0, 0).toISOString();
             const calRes = await googleFetch("https://www.googleapis.com/calendar/v3/calendars/primary/events?timeMin=" + encodeURIComponent(timeMin) + "&timeMax=" + encodeURIComponent(timeMax) + "&singleEvents=true&orderBy=startTime&fields=items(id,summary,start,end,location)",
@@ -7963,6 +8026,7 @@
           const remembered = sheetsRead();
           for (const key of Object.keys(remembered).slice(0, 3)) {
             const entry = remembered[key] || {};
+            if (!googleOn) { sheets.push({ name: entry.name || key, url: entry.url || "", error: "not_connected" }); continue; }
             try {
               const res = await googleFetch("https://sheets.googleapis.com/v4/spreadsheets/" + encodeURIComponent(entry.id) + "/values/A1:Z51",
                 { headers: { "Authorization": "Bearer " + token } });
@@ -7980,7 +8044,9 @@
           // pretending the list was empty.
           let driveFiles = [];
           let driveError = "";
-          if (!await ensureDriveAccess()) {
+          if (!googleOn) {
+            driveError = "not_connected";
+          } else if (!await ensureDriveAccess()) {
             driveError = "declined";
           } else {
             try {
@@ -8009,7 +8075,9 @@
           // Gmail: unread count + the unread ones from today. Gmail is a Pro
           // feature, so without Pro the summary simply says so for that part.
           let gmail = { unread_count: "unknown", unread_today: [] };
-          if (!isProActive()) {
+          if (!googleOn) {
+            gmail = { unread_count: "unknown", unread_today: [], error: "not_connected" };
+          } else if (!isProActive()) {
             gmail = { pro_required: true };
           } else {
             try {
@@ -8033,7 +8101,7 @@
             calendar_events: calendarEvents, sheets: sheets, drive_files: driveFiles, gmail: gmail,
             // Which parts could NOT be checked: the model must say so
             // plainly instead of pretending the list was empty.
-            errors: { calendar: calendarError, drive: driveError, gmail: !!(gmail && gmail.error) }
+            errors: { calendar: calendarError, drive: driveError, gmail: (gmail && gmail.error) || false }
           });
           if (!summary) {
             show("I could not make the summary. Please try again.");
@@ -8073,7 +8141,7 @@
     // ===== REAL SYSTEM NOTIFICATIONS (Service Worker) =====
     // On https:// (Netlify) a Service Worker shows the notification, so it lands in the phone's notification
     // bar (Android Chrome does not allow `new Notification()`). `new Notification()` stays as a fallback.
-    const RIDATA_SW_CODE = "self.addEventListener('install', function (e) { self.skipWaiting(); });\nself.addEventListener('activate', function (e) { e.waitUntil(self.clients.claim()); });\nself.addEventListener('notificationclick', function (e) {\n  e.notification.close();\n  e.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(function (list) {\n    for (var i = 0; i < list.length; i++) { if ('focus' in list[i]) return list[i].focus(); }\n    if (self.clients.openWindow) return self.clients.openWindow('./');\n  }));\n});\n";
+    const RIDATA_SW_CODE = "// Ridata service worker: notification clicks + offline app shell.\n// The app shell (index.html + sw.js) is cached on install so the app\n// page itself loads with no internet. Chat still needs internet \u2014 only\n// the page is served from the cache. The cache name is the version, so\n// an update replaces the old shell.\nvar RIDATA_CACHE = \"ridata-shell-v0823\";\nvar SHELL_URLS = [\"/\", \"/index.html\", \"/sw.js\"];\n\nself.addEventListener(\"install\", function (e) {\n  e.waitUntil(\n    caches.open(RIDATA_CACHE).then(function (cache) {\n      return cache.addAll(SHELL_URLS);\n    }).then(function () { return self.skipWaiting(); })\n  );\n});\n\nself.addEventListener(\"activate\", function (e) {\n  e.waitUntil(\n    caches.keys().then(function (keys) {\n      return Promise.all(keys.filter(function (k) { return k !== RIDATA_CACHE; }).map(function (k) { return caches.delete(k); }));\n    }).then(function () { return self.clients.claim(); })\n  );\n});\n\nself.addEventListener(\"fetch\", function (e) {\n  if (e.request.method !== \"GET\") return;\n  var url = new URL(e.request.url);\n  if (url.origin !== self.location.origin) return;\n  e.respondWith(\n    caches.match(e.request, { ignoreSearch: true }).then(function (hit) {\n      if (hit) return hit;\n      return fetch(e.request).then(function (res) {\n        if (res && res.ok && (url.pathname === \"/\" || url.pathname === \"/index.html\" || url.pathname === \"/sw.js\")) {\n          var copy = res.clone();\n          caches.open(RIDATA_CACHE).then(function (cache) { cache.put(e.request, copy); });\n        }\n        return res;\n      }).catch(function () {\n        return caches.match(\"/index.html\");\n      });\n    })\n  );\n});\n\nself.addEventListener(\"notificationclick\", function (e) {\n  e.notification.close();\n  e.waitUntil(self.clients.matchAll({ type: \"window\", includeUncontrolled: true }).then(function (list) {\n    for (var i = 0; i < list.length; i++) { if (\"focus\" in list[i]) return list[i].focus(); }\n    if (self.clients.openWindow) return self.clients.openWindow(\"./\");\n  }));\n});\n";
     let swRegPromise = null;
 
     function initRidataServiceWorker() {
@@ -8159,6 +8227,33 @@
     // ===== Alarm: chime + on-screen banner + browser notification =====
     const ALARM_TICK_MS = 15 * 1000;
     const alarmScheduled = new Set();
+    // Reminder ids whose alarm already rang, or whose banner was dismissed.
+    // Stored on this phone, so a fired reminder never rings twice — even if
+    // the reminder list is re-read from storage and the done flag did not stick.
+    const LS_ALARM_FIRED = "ask_alarm_fired";
+    let alarmFired = null; // Set<string>, loaded lazily
+    function alarmFiredRead() {
+      if (alarmFired) return alarmFired;
+      alarmFired = new Set();
+      try {
+        const v = JSON.parse(appStore.getItem(LS_ALARM_FIRED) || "[]");
+        if (Array.isArray(v)) v.forEach(id => { if (id) alarmFired.add(String(id)); });
+      } catch (e) {}
+      return alarmFired;
+    }
+    function alarmFiredAdd(id) {
+      if (!id) return;
+      const set = alarmFiredRead();
+      if (set.has(String(id))) return;
+      set.add(String(id));
+      try { appStore.setItem(LS_ALARM_FIRED, JSON.stringify(Array.from(set))); } catch (e) {}
+    }
+    function alarmFiredRemove(id) {
+      if (!id) return;
+      const set = alarmFiredRead();
+      if (!set.delete(String(id))) return;
+      try { appStore.setItem(LS_ALARM_FIRED, JSON.stringify(Array.from(set))); } catch (e) {}
+    }
     let alarmAudioCtx = null;
 
     function alarmAudio() {
@@ -8198,7 +8293,7 @@
       } catch (e) {}
     }
 
-    function showAlarmBanner(title, body) {
+    function showAlarmBanner(title, body, alarmId) {
       let box = document.getElementById("alarm-banner-box");
       if (!box) {
         box = document.createElement("div");
@@ -8222,7 +8317,7 @@
       btn.type = "button";
       btn.textContent = state.lang === "am" ? "ዝጋ" : "Dismiss";
       btn.style.cssText = "flex-shrink:0;padding:8px 16px;border-radius:999px;font-size:14px;font-weight:600;border:none;cursor:pointer;background:var(--text-primary);color:var(--bg-page);";
-      btn.addEventListener("click", () => card.remove());
+      btn.addEventListener("click", () => { if (alarmId) alarmFiredAdd(alarmId); card.remove(); });
       card.append(text, btn);
       box.appendChild(card);
     }
@@ -8231,7 +8326,7 @@
       const t = ltx();
       const pre = r.kind === "appointment" ? t.apptPrefix : t.reminderPrefix;
       playAlarmChime();
-      showAlarmBanner(pre, r.text);
+      showAlarmBanner(pre, r.text, r.id);
       if (notificationsOn() && "Notification" in window) {
         showSystemNotification(r.kind === "appointment" ? "Ridata Appointment" : "Ridata Reminder", r.text, "ridata-due-" + r.id);
       }
@@ -8242,11 +8337,12 @@
       const now = Date.now();
       let changed = false;
       ledgerReminders.forEach(r => {
-        if (r.done || r.nodate) return;      // saved with no date: it never rings and is never overdue
+        if (r.done || r.nodate || alarmFiredRead().has(r.id)) return;      // saved with no date: it never rings and is never overdue
         if (r.at <= now) {
           r.done = true;
           changed = true;
           alarmScheduled.delete(r.id);
+          alarmFiredAdd(r.id);   // remember it rang, so it never rings twice
           fireAlarm(r);
           // Repeating item: create its next occurrence so it keeps coming back.
           // If the phone was off for a while, step forward until the next one
@@ -9061,12 +9157,19 @@
 
     // Downloads a copy of everything this app saved on the phone, so the
     // user can keep it before logging out or deleting the account.
+    // Never write a live credential into the plain-text backup file: the
+    // Google sign-in token and the PIN hash must stay on this phone only.
+    // (Checked the full key list: no other stored key is a credential —
+    // the rest is the user's own data: money, reminders, chats, memory,
+    // sheets, profile, trial/Pro state and device id.)
+    const EXPORT_BLOCKED_KEYS = [LS_GOOGLE_AUTH, LS_PIN_HASH];
     function exportLocalData() {
       try {
         const out = {};
         for (let i = 0; i < appStore.length; i++) {
           const k = appStore.key(i);
-          if (k) out[k] = appStore.getItem(k);
+          if (!k || EXPORT_BLOCKED_KEYS.indexOf(k) >= 0) continue;
+          out[k] = appStore.getItem(k);
         }
         const blob = new Blob([JSON.stringify(out, null, 2)], { type: "application/json" });
         const a = document.createElement("a");
@@ -9196,6 +9299,18 @@
         statusEl.style.color = "var(--text-primary)";
         statusEl.classList.remove("hidden");
       }
+      // Main screen: show the trial end date in the chat header while the
+      // trial is running, so a new user sees it from the first load. The
+      // same text and date as the Plans screen.
+      const trialNote = document.getElementById("chat-trial-note");
+      if (trialNote) {
+        if (info.phase === "trial") {
+          trialNote.textContent = dict.proRenewal.trialUntil.replace("{date}", formatProDate(info.endAt));
+          trialNote.classList.remove("hidden");
+        } else {
+          trialNote.classList.add("hidden");
+        }
+      }
       checkPaymentStatus();
       updateUpgradeLabels();
     }
@@ -9321,7 +9436,7 @@
     // so a retry still works.
     function savePendingPayment(payment) {
       try {
-        const list = JSON.parse(localStorage.getItem(LS_PENDING_PAYMENTS) || "[]");
+        const list = JSON.parse(appStore.getItem(LS_PENDING_PAYMENTS) || "[]");
         const i = list.findIndex(p => p.transaction_id === payment.transaction_id && p.payment_method === payment.payment_method);
         if (i >= 0) {
           if (list[i].sent) return "duplicate";
@@ -9329,18 +9444,18 @@
         } else {
           list.push(payment);
         }
-        localStorage.setItem(LS_PENDING_PAYMENTS, JSON.stringify(list));
+        appStore.setItem(LS_PENDING_PAYMENTS, JSON.stringify(list));
         return true;
       } catch (e) { return false; }
     }
 
     function markPaymentSent(payment) {
       try {
-        const list = JSON.parse(localStorage.getItem(LS_PENDING_PAYMENTS) || "[]");
+        const list = JSON.parse(appStore.getItem(LS_PENDING_PAYMENTS) || "[]");
         const item = list.find(p => p.transaction_id === payment.transaction_id && p.payment_method === payment.payment_method);
         if (item) {
           item.sent = true;
-          localStorage.setItem(LS_PENDING_PAYMENTS, JSON.stringify(list));
+          appStore.setItem(LS_PENDING_PAYMENTS, JSON.stringify(list));
         }
       } catch (e) {}
     }
@@ -9587,18 +9702,21 @@
       console.log("[Live AI Browser] User click: x=" + x + "%, y=" + y + "%");
     }
     var liveBrowserState = { paused: false, control: false, submitted: false, demoRunning: false, demoStep: -1, customStatus: null, connecting: false, unavailable: false };
-    // Entry point: does this message ask Ridata to apply or fill in an
-    // application? A question about HOW to apply ("how do I apply...") is not
-    // a request to apply, so it still goes to the server. "Write my
-    // application" is a draft, not an application to submit, so it does not match.
+    // Entry point: does this message ask Ridata itself to apply or fill in
+    // an application? Only an explicit "do it for me" counts — "apply for
+    // me", "fill the application", "fill in/out the application",
+    // "fill the form", "submit the application". Asking
+    // about a job or a university ("I want to apply for a job") is a
+    // request for a draft, so it still goes to the server. A question
+    // about HOW to apply ("how do I apply...") is not a request to apply,
+    // so it still goes to the server too.
     function isApplicationRequest(text) {
       var t = (text || "").toLowerCase().trim();
       if (/^how\b/.test(t) || t.indexOf("እንዴት") === 0) return false;
-      if (/\bapply\s+(for|to)\b/.test(t)) return true;
       if (/\bapply\b/.test(t) && /\bfor me\b/.test(t)) return true;
-      if (/\bfill\s+(in|out)\b/.test(t) && /\b(application|form)\b/.test(t)) return true;
+      if (/\bfill\b/.test(t) && /\b(application|form)\b/.test(t)) return true;
       if (/\bsubmit\b/.test(t) && /\b(application|form)\b/.test(t)) return true;
-      if (t.indexOf("አመልክት") !== -1 || t.indexOf("ማመልከት") !== -1) return true;
+      if ((t.indexOf("አመልክት") !== -1 || t.indexOf("ማመልከት") !== -1) && t.indexOf("ለእኔ") !== -1) return true;
       if (t.indexOf("ማመልከቻ") !== -1 && (t.indexOf("ሙላ") !== -1 || t.indexOf("አስገባ") !== -1)) return true;
       return false;
     }
@@ -9687,13 +9805,19 @@
         refreshLiveBrowserStatus();
         openLiveBrowser();
       } else {
-        // "No, not now": close the question and do nothing else.
+        // "No, not now": close the question and send the request to Ridata
+        // as a normal message, so it is answered instead of dropped.
         var idx = chat.messages.indexOf(msg);
+        var userText = "";
+        for (var i = idx - 1; i >= 0; i--) {
+          if (chat.messages[i] && chat.messages[i].role === "user") { userText = chat.messages[i].text || ""; break; }
+        }
         if (idx !== -1) chat.messages.splice(idx, 1);
         chat.updatedAt = Date.now();
         saveState();
         renderChatThread();
         renderRecentChats();
+        if (userText) sendUserMessage(userText, { resend: true });
       }
     }
     var liveBrowserDemoTimer = null;
@@ -9918,9 +10042,13 @@
       refreshLiveBrowserTexts();
     }
 
-    async function sendUserMessage(rawText) {
+    async function sendUserMessage(rawText, opts) {
       const text = (rawText || "").trim();
       const attachmentToSend = pendingAttachment ? { ...pendingAttachment } : null;
+      // resend: the user's message is already in the chat (it was held back
+      // by the Live AI Browser question and the user said No) — just send
+      // the text to the server, without adding it again or asking again.
+      const resend = !!(opts && opts.resend);
       if ((text || attachmentToSend) && !allowChatAction()) return;
       if ((!text && !attachmentToSend) || isGenerating) return;
 
@@ -9946,12 +10074,14 @@
         chat.messages.splice(-2);
       }
 
-      chat.messages.push({
-        role: "user",
-        text: text || `Attached: ${attachmentToSend.name}`,
-        autoText: !text,
-        attachment: attachmentToSend
-      });
+      if (!resend) {
+        chat.messages.push({
+          role: "user",
+          text: text || `Attached: ${attachmentToSend.name}`,
+          autoText: !text,
+          attachment: attachmentToSend
+        });
+      }
       chat.updatedAt = Date.now();
       setPendingAttachment(null);
       saveState();
@@ -9969,10 +10099,11 @@
       document.getElementById("btn-send-msg").disabled = true;
       renderChatThread();
 
-      // Live AI Browser entry point: a message asking Ridata to apply or fill
-      // in an application is answered in chat with the Yes/No question instead
-      // of going to the server. "No" then closes the question and does nothing.
-      if (isApplicationRequest(displayPrompt)) {
+      // Live AI Browser entry point: a message asking Ridata itself to apply
+      // or fill in an application is answered in chat with the Yes/No
+      // question instead of going to the server. (A resend after "No" skips
+      // this, so the request reaches the server instead of asking again.)
+      if (!resend && isApplicationRequest(displayPrompt)) {
         clearTimeout(thinkingTimer);
         thinkingSlow = false;
         chat.messages.push({ id: newMsgId(), role: "model", text: lbDict().applyQuestion, liveBrowserAsk: "pending" });
@@ -10564,6 +10695,12 @@
         const doLogout = () => {
           // Log out: wipe everything saved on this phone and return to the neutral Guest state.
           wipeAppDataKeepTrial();
+          // The money and reminders live in memory too: clear them now, like
+          // deleteAccountData does, so nothing stays on the screen and no
+          // alarm for an erased reminder can ring until the page reloads.
+          resetLedgerData();
+          alarmScheduled.clear();
+          bannerDismissedFor = null;
           state = { ...JSON.parse(JSON.stringify(defaultState)), user: { name: "", username: "", email: "", avatarDataUrl: "" }, chats: [], activeChatId: null };
           if (wipedLang) state.lang = wipedLang;
           if (wipedAppearance) state.appearance = wipedAppearance;
@@ -10618,10 +10755,10 @@
       });
 
       document.getElementById("btn-connectors-back").addEventListener("click", () => {
-        navigateTo(previousScreenBeforeConnectorsEmail || "account");
+        navigateTo(previousScreenBeforeConnectors || "account", null, true);
       });
       document.getElementById("btn-email-back").addEventListener("click", () => {
-        navigateTo(previousScreenBeforeConnectorsEmail || "chat");
+        navigateTo(previousScreenBeforeEmail || "chat", null, true);
       });
 
       document.getElementById("report-textarea").addEventListener("input", updateReportFormState);
@@ -10790,7 +10927,7 @@
       try { localStorage.setItem(LS_ADMIN_STATUS, JSON.stringify(map)); return true; } catch (e) { return false; }
     }
     function readLocalPaymentsForAdmin() {
-      try { const v = JSON.parse(localStorage.getItem(LS_PENDING_PAYMENTS) || "[]"); return Array.isArray(v) ? v : []; }
+      try { const v = JSON.parse(appStore.getItem(LS_PENDING_PAYMENTS) || "[]"); return Array.isArray(v) ? v : []; }
       catch (e) { return []; }
     }
     // The server is the source of truth (it holds the secret key). A wrong
