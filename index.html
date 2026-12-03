@@ -1610,21 +1610,6 @@
             </svg>
           </button>
 
-          <!-- Images: opens the coming-soon screen -->
-          <button type="button" data-nav="images" class="sidebar-nav-item flex items-center justify-between px-3 py-3 rounded-[14px] text-left transition">
-            <span class="flex items-center gap-3">
-              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" style="color: var(--text-primary);">
-                <rect x="3" y="3" width="18" height="18" rx="3" ry="3"></rect>
-                <circle cx="8.5" cy="8.5" r="1.5"></circle>
-                <polyline points="21 15 16 10 5 21"></polyline>
-              </svg>
-              <span id="nav-lbl-images" class="text-[15px] font-medium" style="color: var(--text-primary);">Images</span>
-            </span>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--text-secondary);">
-              <polyline points="9 18 15 12 9 6"></polyline>
-            </svg>
-          </button>
-
           <button type="button" data-nav="connectors" class="sidebar-nav-item flex items-center justify-between px-3 py-3 rounded-[14px] text-left transition">
             <span class="flex items-center gap-3">
               <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" style="color: var(--text-primary);">
@@ -2275,7 +2260,7 @@
             { feature: "Google Calendar (add events)", free: true, pro: true },
             { feature: "Google Drive (find your files)", free: true, pro: true },
             { feature: "Telegram (summary and send a file)", free: true, pro: true },
-            { feature: "Application drafts (CVs and applications)", freeText: "2 in total", proText: "10 a month" },
+            { feature: "Application drafts (CVs and applications)", free: true, pro: true },
           ],
           planMonthly: "100 ETB for 30 days",
           phonePlaceholder: "09XXXXXXXX",
@@ -2716,7 +2701,7 @@
             { feature: "Google Calendar (ቀጠሮ መጨመር)", free: true, pro: true },
             { feature: "Google Drive (ፋይሎችዎን ማግኘት)", free: true, pro: true },
             { feature: "Telegram (ማጠቃለያ እና ፋይል መላክ)", free: true, pro: true },
-            { feature: "የማመልከቻ ረቂቆች (CV እና ማመልከቻዎች)", freeText: "በድምሩ 2", proText: "በወር 10" },
+            { feature: "የማመልከቻ ረቂቆች (CV እና ማመልከቻዎች)", free: true, pro: true },
           ],
           planMonthly: "ለ30 ቀን 100 ETB",
           phonePlaceholder: "09XXXXXXXX",
@@ -3762,7 +3747,6 @@
 
       document.getElementById("sidebar-brand").textContent = dict.appName;
       document.getElementById("input-sidebar-search").placeholder = dict.searchChatsPlaceholder;
-      document.getElementById("nav-lbl-images").textContent = dict.nav.images;
       document.getElementById("nav-lbl-chats").textContent = dict.nav.chats;
       document.getElementById("nav-lbl-tips").textContent = dict.nav.tips;
       document.getElementById("nav-lbl-email").textContent = dict.nav.email;
