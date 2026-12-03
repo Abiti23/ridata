@@ -3,7 +3,7 @@
 // page itself loads with no internet. Chat still needs internet — only
 // the page is served from the cache. The cache name is the version, so
 // an update replaces the old shell.
-var RIDATA_CACHE = "ridata-shell-v0831";
+var RIDATA_CACHE = "ridata-shell-v0832";
 var SHELL_URLS = ["/", "/index.html", "/sw.js"];
 
 self.addEventListener("install", function (e) {
@@ -26,6 +26,25 @@ self.addEventListener("fetch", function (e) {
   if (e.request.method !== "GET") return;
   var url = new URL(e.request.url);
   if (url.origin !== self.location.origin) return;
+  // Navigation requests are network-first with cache fallback, so a new
+  // shell loads promptly after a deploy; the app still works offline
+  // from the cache when the network is down.
+  if (url.pathname === "/" || url.pathname === "/index.html") {
+    e.respondWith(
+      fetch(e.request).then(function (res) {
+        if (res && res.ok) {
+          var copy = res.clone();
+          caches.open(RIDATA_CACHE).then(function (cache) { cache.put(e.request, copy); });
+        }
+        return res;
+      }).catch(function () {
+        return caches.match(e.request, { ignoreSearch: true }).then(function (hit) {
+          return hit || caches.match("/index.html");
+        });
+      })
+    );
+    return;
+  }
   e.respondWith(
     caches.match(e.request, { ignoreSearch: true }).then(function (hit) {
       if (hit) return hit;

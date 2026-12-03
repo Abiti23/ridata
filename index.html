@@ -1056,7 +1056,7 @@
             <span class="flex items-center gap-3.5 min-w-0">
               <span class="w-11 h-11 rounded-full flex items-center justify-center shrink-0 text-lg"
                 style="background-color: var(--bg-circle); color: var(--text-primary);">
-                ✉️
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
               </span>
               <span class="flex flex-col min-w-0">
                 <span id="lbl-contact-email" class="text-[15px] font-medium" style="color: var(--text-primary);">Email Us</span>
@@ -1073,7 +1073,7 @@
             <span class="flex items-center gap-3.5 min-w-0">
               <span class="w-11 h-11 rounded-full flex items-center justify-center shrink-0 text-lg"
                 style="background-color: var(--bg-circle); color: var(--text-primary);">
-                📞
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
               </span>
               <span class="flex flex-col min-w-0">
                 <span id="lbl-contact-phone" class="text-[15px] font-medium" style="color: var(--text-primary);">Call Us</span>
@@ -2725,8 +2725,8 @@
           usernameError: "የተጠቃሚ ስም ፊደል፣ ቁጥር፣ _ ፣ . እና - ብቻ ይጠቀማል። ክፍተት አይፈቀድም።"
         },
         liveBrowser: {
-          title: "Live AI Browser",
-          demoLabel: "DEMO",
+          title: "ቀጥታ AI አሳሽ",
+          demoLabel: "ዴሞ",
           statusIdle: "የማመልከቻ አገናኝ እየጠበቅኩ ነው።",
           statusPaused: "AI ቆሟል። ቁጥጥር መውሰድ ይቻላል።",
           statusControl: "ቁጥጥሩ በእጅዎ ነው። ለመጠቀም አሳሹን ንካ።",
@@ -4082,7 +4082,7 @@
               attachmentHtml = `<img src="${msg.attachment.dataUrl}" alt="${escapeHtml(msg.attachment.name)}" class="w-14 h-14 rounded-[12px] object-cover shrink-0" />`;
             } else {
               attachmentHtml = `<div class="flex items-center gap-2 px-2.5 py-1.5 rounded-[10px] text-xs" style="background-color: var(--bg-circle); color: var(--text-secondary);">
-                <span>📎</span><span class="truncate">${escapeHtml(msg.attachment.name)}</span>
+                <span style="display:inline-flex"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"></path></svg></span><span class="truncate">${escapeHtml(msg.attachment.name)}</span>
               </div>`;
             }
           }
@@ -7062,9 +7062,11 @@
     }
 
     // ---------- Confirmation before action ----------
-    // The server never returns a raw sensitive action. It returns a
-    // request_confirmation: this phone shows the exact details and only runs
-    // the inner action after the user taps Approve. Reject cancels it.
+    // The server returns a request_confirmation for sensitive actions: this
+    // phone shows the exact details and only runs the inner action after
+    // the user taps Approve. Reject cancels it. One exception, by design:
+    // a remembered fact comes back as a raw remember_fact action, with no
+    // confirmation card — the phone stores it at once.
     // A confirmation is only good for a short time; after that it expires
     // and the user must ask again. Once approved or rejected it can never
     // run again, so a repeated tap or a repeated voice command cannot
@@ -7415,7 +7417,7 @@
           applyServerActions({ actions: [inner] });
           const d = inner.data || {};
           chat.messages.push({ id: newMsgId(), role: "model",
-            text: tAm("ተቀምጧል፦ ", "Saved: ") + (d.text || "") + (d.nodate ? (d.at ? " (" + formatReminderWhen(Number(d.at), { nodate: true, time: "" }) + ")" : tAm(" (ቀን የለም)", " (no date)")) : "") });
+            text: tAm("ተቀምጧል፦ ", "Saved: ") + (d.text || "") + (d.nodate ? (d.at ? " (" + formatReminderWhen(Number(d.at), { nodate: true, time: "" }) + ")" : tAm(" (ቀን የለም)", " (no date)")) : (d.at ? " (" + formatReminderWhen(Number(d.at), { nodate: false, time: d.time || "" }) + ")" : "")) });
           // Calendar: a reminder/appointment with a date and time also goes to
           // Google Calendar when approved, so the phone's alarm rings even when
           // Ridata is closed. The reminder is already saved; a calendar failure
@@ -8142,7 +8144,7 @@
     // ===== REAL SYSTEM NOTIFICATIONS (Service Worker) =====
     // On https:// (Netlify) a Service Worker shows the notification, so it lands in the phone's notification
     // bar (Android Chrome does not allow `new Notification()`). `new Notification()` stays as a fallback.
-    const RIDATA_SW_CODE = "// Ridata service worker: notification clicks + offline app shell.\n// The app shell (index.html + sw.js) is cached on install so the app\n// page itself loads with no internet. Chat still needs internet \u2014 only\n// the page is served from the cache. The cache name is the version, so\n// an update replaces the old shell.\nvar RIDATA_CACHE = \"ridata-shell-v0831\";\nvar SHELL_URLS = [\"/\", \"/index.html\", \"/sw.js\"];\n\nself.addEventListener(\"install\", function (e) {\n  e.waitUntil(\n    caches.open(RIDATA_CACHE).then(function (cache) {\n      return cache.addAll(SHELL_URLS);\n    }).then(function () { return self.skipWaiting(); })\n  );\n});\n\nself.addEventListener(\"activate\", function (e) {\n  e.waitUntil(\n    caches.keys().then(function (keys) {\n      return Promise.all(keys.filter(function (k) { return k !== RIDATA_CACHE; }).map(function (k) { return caches.delete(k); }));\n    }).then(function () { return self.clients.claim(); })\n  );\n});\n\nself.addEventListener(\"fetch\", function (e) {\n  if (e.request.method !== \"GET\") return;\n  var url = new URL(e.request.url);\n  if (url.origin !== self.location.origin) return;\n  e.respondWith(\n    caches.match(e.request, { ignoreSearch: true }).then(function (hit) {\n      if (hit) return hit;\n      return fetch(e.request).then(function (res) {\n        if (res && res.ok && (url.pathname === \"/\" || url.pathname === \"/index.html\" || url.pathname === \"/sw.js\")) {\n          var copy = res.clone();\n          caches.open(RIDATA_CACHE).then(function (cache) { cache.put(e.request, copy); });\n        }\n        return res;\n      }).catch(function () {\n        return caches.match(\"/index.html\");\n      });\n    })\n  );\n});\n\nself.addEventListener(\"notificationclick\", function (e) {\n  e.notification.close();\n  e.waitUntil(self.clients.matchAll({ type: \"window\", includeUncontrolled: true }).then(function (list) {\n    for (var i = 0; i < list.length; i++) { if (\"focus\" in list[i]) return list[i].focus(); }\n    if (self.clients.openWindow) return self.clients.openWindow(\"./\");\n  }));\n});\n";
+    const RIDATA_SW_CODE = "// Ridata service worker: notification clicks + offline app shell.\n// The app shell (index.html + sw.js) is cached on install so the app\n// page itself loads with no internet. Chat still needs internet \u2014 only\n// the page is served from the cache. The cache name is the version, so\n// an update replaces the old shell.\nvar RIDATA_CACHE = \"ridata-shell-v0832\";\nvar SHELL_URLS = [\"/\", \"/index.html\", \"/sw.js\"];\n\nself.addEventListener(\"install\", function (e) {\n  e.waitUntil(\n    caches.open(RIDATA_CACHE).then(function (cache) {\n      return cache.addAll(SHELL_URLS);\n    }).then(function () { return self.skipWaiting(); })\n  );\n});\n\nself.addEventListener(\"activate\", function (e) {\n  e.waitUntil(\n    caches.keys().then(function (keys) {\n      return Promise.all(keys.filter(function (k) { return k !== RIDATA_CACHE; }).map(function (k) { return caches.delete(k); }));\n    }).then(function () { return self.clients.claim(); })\n  );\n});\n\nself.addEventListener(\"fetch\", function (e) {\n  if (e.request.method !== \"GET\") return;\n  var url = new URL(e.request.url);\n  if (url.origin !== self.location.origin) return;\n  // Navigation requests are network-first with cache fallback, so a new\n  // shell loads promptly after a deploy; the app still works offline\n  // from the cache when the network is down.\n  if (url.pathname === \"/\" || url.pathname === \"/index.html\") {\n    e.respondWith(\n      fetch(e.request).then(function (res) {\n        if (res && res.ok) {\n          var copy = res.clone();\n          caches.open(RIDATA_CACHE).then(function (cache) { cache.put(e.request, copy); });\n        }\n        return res;\n      }).catch(function () {\n        return caches.match(e.request, { ignoreSearch: true }).then(function (hit) {\n          return hit || caches.match(\"/index.html\");\n        });\n      })\n    );\n    return;\n  }\n  e.respondWith(\n    caches.match(e.request, { ignoreSearch: true }).then(function (hit) {\n      if (hit) return hit;\n      return fetch(e.request).then(function (res) {\n        if (res && res.ok && (url.pathname === \"/\" || url.pathname === \"/index.html\" || url.pathname === \"/sw.js\")) {\n          var copy = res.clone();\n          caches.open(RIDATA_CACHE).then(function (cache) { cache.put(e.request, copy); });\n        }\n        return res;\n      }).catch(function () {\n        return caches.match(\"/index.html\");\n      });\n    })\n  );\n});\n\nself.addEventListener(\"notificationclick\", function (e) {\n  e.notification.close();\n  e.waitUntil(self.clients.matchAll({ type: \"window\", includeUncontrolled: true }).then(function (list) {\n    for (var i = 0; i < list.length; i++) { if (\"focus\" in list[i]) return list[i].focus(); }\n    if (self.clients.openWindow) return self.clients.openWindow(\"./\");\n  }));\n});\n";
     let swRegPromise = null;
 
     function initRidataServiceWorker() {
