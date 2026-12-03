@@ -2120,9 +2120,7 @@
         },
         tipsScreen: {
           title: "Tips",
-          intro: "Tap a prompt to put it in the Ask anything... box.",
-          englishHeading: "English",
-          amharicHeading: "አማርኛ"
+          intro: "Tap a prompt to put it in the Ask anything... box."
         },
         emailScreen: {
           title: "Email",
@@ -2133,15 +2131,9 @@
           loading: "Loading your emails…"
         },
         tipPrompts: [
-          { label: "Record money in", prompt: "Record money in: " },
-          { label: "Who owes me money?", prompt: "Who owes me money, and how much? " },
-          { label: "Record money out", prompt: "Record money out: " },
           { label: "Set a reminder", prompt: "Remind me " },
-          { label: "Set an appointment", prompt: "Set an appointment " },
           { label: "Check my email", prompt: "Show me my emails " },
-          { label: "Write a CV or application draft", prompt: "Write a CV or an application draft: " },
-          { label: "Show my money in Google Sheets", prompt: "Show my money in Google Sheets " },
-          { label: "Send my summary to Telegram", prompt: "Send my summary to Telegram " }
+          { label: "My appointments", prompt: "Show me my appointments " }
         ],
         accountLabel: "Account",
         workspace: "Workspace",
@@ -2560,9 +2552,7 @@
         },
         tipsScreen: {
           title: "ምክሮች",
-          intro: "ጥያቄውን ወደ «ማንኛውንም ነገር ይጠይቁ…» ሳጥን ለማስገባት ይንኩት።",
-          englishHeading: "English",
-          amharicHeading: "አማርኛ"
+          intro: "ጥያቄውን ወደ «ማንኛውንም ነገር ይጠይቁ…» ሳጥን ለማስገባት ይንኩት።"
         },
         emailScreen: {
           title: "ኢሜይል",
@@ -2573,15 +2563,9 @@
           loading: "ኢሜይሎችዎን እየጫንኩ ነው…"
         },
         tipPrompts: [
-          { label: "የሚገባ ገንዘብ መዝግብ", prompt: "የሚገባ ገንዘብ መዝግብ፦ " },
-          { label: "ማን ዕዳ አለበት?", prompt: "ማን ምን ያህል ዕዳ አለበት? " },
-          { label: "የሚወጣ ገንዘብ መዝግብ", prompt: "የሚወጣ ገንዘብ መዝግብ፦ " },
-          { label: "ማስታወሻ አስቀምጥ", prompt: "ማስታወሻ አስቀምጥ፦ " },
-          { label: "ቀጠሮ አስቀምጥ", prompt: "ቀጠሮ አስቀምጥ፦ " },
-          { label: "ኢሜይል አንብብ", prompt: "ኢሜይል አንብብ፦ " },
-          { label: "CV ወይም የማመልከቻ ረቂቅ ጻፍ", prompt: "CV ወይም የማመልከቻ ረቂቅ ጻፍ፦ " },
-          { label: "Google Sheets አሳይ", prompt: "Google Sheets አሳይ፦ " },
-          { label: "ማጠቃለያ ወደ ቴሌግራም ላክ", prompt: "ማጠቃለያ ወደ ቴሌግራም ላክ፦ " }
+          { label: "ማስታወሻ ያዘጋጁ", prompt: "ማስታወሻ ያዘጋጁ፦ " },
+          { label: "ኢሜይሌን ፈትሽ", prompt: "ኢሜይሌን ፈትሽ፦ " },
+          { label: "My appointments", prompt: "My appointments" }
         ],
         accountLabel: "መለያ",
         workspace: "የሥራ ቦታ",
@@ -4318,28 +4302,18 @@
       document.getElementById("tips-intro").textContent = dict.tipsScreen.intro;
       const container = document.getElementById("tips-list");
       container.innerHTML = "";
-      const groups = state.lang === "am"
-        ? [["am", dict.tipsScreen.amharicHeading], ["en", dict.tipsScreen.englishHeading]]
-        : [["en", dict.tipsScreen.englishHeading], ["am", dict.tipsScreen.amharicHeading]];
-      groups.forEach(([lang, heading]) => {
-        const section = document.createElement("div");
-        section.className = "flex flex-col gap-2";
-        const h = document.createElement("h3");
-        h.className = "text-xs font-semibold uppercase tracking-wide px-1";
-        h.style.color = "var(--text-secondary)";
-        h.textContent = heading;
-        section.appendChild(h);
-        T[lang].tipPrompts.forEach(tip => {
-          const b = document.createElement("button");
-          b.type = "button";
-          b.className = "ask-card w-full flex items-center justify-between px-4 py-3.5 text-left transition active:scale-[0.99]";
-          b.innerHTML = `<span class="text-[15px] font-medium" style="color: var(--text-primary);">${escapeHtml(tip.label)}</span>` +
-            `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--text-secondary);"><polyline points="9 18 15 12 9 6"></polyline></svg>`;
-          b.addEventListener("click", () => useTipPrompt(tip.prompt));
-          section.appendChild(b);
-        });
-        container.appendChild(section);
+      const section = document.createElement("div");
+      section.className = "flex flex-col gap-2";
+      dict.tipPrompts.forEach(tip => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "ask-card w-full flex items-center justify-between px-4 py-3.5 text-left transition active:scale-[0.99]";
+        b.innerHTML = `<span class="text-[15px] font-medium" style="color: var(--text-primary);">${escapeHtml(tip.label)}</span>` +
+          `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--text-secondary);"><polyline points="9 18 15 12 9 6"></polyline></svg>`;
+        b.addEventListener("click", () => useTipPrompt(tip.prompt));
+        section.appendChild(b);
       });
+      container.appendChild(section);
     }
 
     function useTipPrompt(promptText) {
@@ -8168,7 +8142,7 @@
     // ===== REAL SYSTEM NOTIFICATIONS (Service Worker) =====
     // On https:// (Netlify) a Service Worker shows the notification, so it lands in the phone's notification
     // bar (Android Chrome does not allow `new Notification()`). `new Notification()` stays as a fallback.
-    const RIDATA_SW_CODE = "// Ridata service worker: notification clicks + offline app shell.\n// The app shell (index.html + sw.js) is cached on install so the app\n// page itself loads with no internet. Chat still needs internet \u2014 only\n// the page is served from the cache. The cache name is the version, so\n// an update replaces the old shell.\nvar RIDATA_CACHE = \"ridata-shell-v0830\";\nvar SHELL_URLS = [\"/\", \"/index.html\", \"/sw.js\"];\n\nself.addEventListener(\"install\", function (e) {\n  e.waitUntil(\n    caches.open(RIDATA_CACHE).then(function (cache) {\n      return cache.addAll(SHELL_URLS);\n    }).then(function () { return self.skipWaiting(); })\n  );\n});\n\nself.addEventListener(\"activate\", function (e) {\n  e.waitUntil(\n    caches.keys().then(function (keys) {\n      return Promise.all(keys.filter(function (k) { return k !== RIDATA_CACHE; }).map(function (k) { return caches.delete(k); }));\n    }).then(function () { return self.clients.claim(); })\n  );\n});\n\nself.addEventListener(\"fetch\", function (e) {\n  if (e.request.method !== \"GET\") return;\n  var url = new URL(e.request.url);\n  if (url.origin !== self.location.origin) return;\n  e.respondWith(\n    caches.match(e.request, { ignoreSearch: true }).then(function (hit) {\n      if (hit) return hit;\n      return fetch(e.request).then(function (res) {\n        if (res && res.ok && (url.pathname === \"/\" || url.pathname === \"/index.html\" || url.pathname === \"/sw.js\")) {\n          var copy = res.clone();\n          caches.open(RIDATA_CACHE).then(function (cache) { cache.put(e.request, copy); });\n        }\n        return res;\n      }).catch(function () {\n        return caches.match(\"/index.html\");\n      });\n    })\n  );\n});\n\nself.addEventListener(\"notificationclick\", function (e) {\n  e.notification.close();\n  e.waitUntil(self.clients.matchAll({ type: \"window\", includeUncontrolled: true }).then(function (list) {\n    for (var i = 0; i < list.length; i++) { if (\"focus\" in list[i]) return list[i].focus(); }\n    if (self.clients.openWindow) return self.clients.openWindow(\"./\");\n  }));\n});\n";
+    const RIDATA_SW_CODE = "// Ridata service worker: notification clicks + offline app shell.\n// The app shell (index.html + sw.js) is cached on install so the app\n// page itself loads with no internet. Chat still needs internet \u2014 only\n// the page is served from the cache. The cache name is the version, so\n// an update replaces the old shell.\nvar RIDATA_CACHE = \"ridata-shell-v0831\";\nvar SHELL_URLS = [\"/\", \"/index.html\", \"/sw.js\"];\n\nself.addEventListener(\"install\", function (e) {\n  e.waitUntil(\n    caches.open(RIDATA_CACHE).then(function (cache) {\n      return cache.addAll(SHELL_URLS);\n    }).then(function () { return self.skipWaiting(); })\n  );\n});\n\nself.addEventListener(\"activate\", function (e) {\n  e.waitUntil(\n    caches.keys().then(function (keys) {\n      return Promise.all(keys.filter(function (k) { return k !== RIDATA_CACHE; }).map(function (k) { return caches.delete(k); }));\n    }).then(function () { return self.clients.claim(); })\n  );\n});\n\nself.addEventListener(\"fetch\", function (e) {\n  if (e.request.method !== \"GET\") return;\n  var url = new URL(e.request.url);\n  if (url.origin !== self.location.origin) return;\n  e.respondWith(\n    caches.match(e.request, { ignoreSearch: true }).then(function (hit) {\n      if (hit) return hit;\n      return fetch(e.request).then(function (res) {\n        if (res && res.ok && (url.pathname === \"/\" || url.pathname === \"/index.html\" || url.pathname === \"/sw.js\")) {\n          var copy = res.clone();\n          caches.open(RIDATA_CACHE).then(function (cache) { cache.put(e.request, copy); });\n        }\n        return res;\n      }).catch(function () {\n        return caches.match(\"/index.html\");\n      });\n    })\n  );\n});\n\nself.addEventListener(\"notificationclick\", function (e) {\n  e.notification.close();\n  e.waitUntil(self.clients.matchAll({ type: \"window\", includeUncontrolled: true }).then(function (list) {\n    for (var i = 0; i < list.length; i++) { if (\"focus\" in list[i]) return list[i].focus(); }\n    if (self.clients.openWindow) return self.clients.openWindow(\"./\");\n  }));\n});\n";
     let swRegPromise = null;
 
     function initRidataServiceWorker() {
