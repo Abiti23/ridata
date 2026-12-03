@@ -3282,7 +3282,10 @@
           ledgerChanged = true;
         } else if (a.type === "set_appointment" || a.type === "add_reminder") {
           const nodate = !!d.nodate;
-          const at = nodate ? 0 : Number(d.at);
+          // "nodate" means "no time", not "no date": a date-only reminder
+          // arrives with at = that date at 00:00, so keep the real
+          // timestamp. Only a reminder with no date at all (at = 0) stores 0.
+          const at = nodate ? (Number(d.at) || 0) : Number(d.at);
           if (!d.id || !d.text || !Number.isFinite(at) || ledgerReminders.some(r => r.id === d.id)) return;
           ledgerReminders.push({ id: d.id, text: d.text, at, done: false, nodate, time: d.time || "",
             kind: a.type === "set_appointment" ? "appointment" : "reminder",
@@ -3757,6 +3760,7 @@
 
       document.getElementById("sidebar-brand").textContent = dict.appName;
       document.getElementById("input-sidebar-search").placeholder = dict.searchChatsPlaceholder;
+      document.getElementById("btn-sidebar-search").setAttribute("aria-label", dict.searchChatsPlaceholder);
       document.getElementById("nav-lbl-chats").textContent = dict.nav.chats;
       document.getElementById("nav-lbl-tips").textContent = dict.nav.tips;
       document.getElementById("nav-lbl-email").textContent = dict.nav.email;
@@ -7210,7 +7214,7 @@
       } else if (a.type === "add_reminder" || a.type === "set_appointment") {
         const d = a.data || {};
         if (d.text) lines.push(d.text);
-        if (d.nodate) {
+        if (d.nodate && !d.at) {
           lines.push(tCard(lang, "ቀን የለም", "No date") + (d.time ? " · " + d.time : ""));
         } else if (d.at) {
           const dt = new Date(Number(d.at));
@@ -7431,7 +7435,7 @@
           applyServerActions({ actions: [inner] });
           const d = inner.data || {};
           chat.messages.push({ id: newMsgId(), role: "model",
-            text: tAm("ተቀምጧል፦ ", "Saved: ") + (d.text || "") + (d.nodate ? tAm(" (ቀን የለም)", " (no date)") : "") });
+            text: tAm("ተቀምጧል፦ ", "Saved: ") + (d.text || "") + (d.nodate ? (d.at ? " (" + formatReminderWhen(Number(d.at), { nodate: true, time: "" }) + ")" : tAm(" (ቀን የለም)", " (no date)")) : "") });
           // Calendar: a reminder/appointment with a date and time also goes to
           // Google Calendar when approved, so the phone's alarm rings even when
           // Ridata is closed. The reminder is already saved; a calendar failure
@@ -8158,7 +8162,7 @@
     // ===== REAL SYSTEM NOTIFICATIONS (Service Worker) =====
     // On https:// (Netlify) a Service Worker shows the notification, so it lands in the phone's notification
     // bar (Android Chrome does not allow `new Notification()`). `new Notification()` stays as a fallback.
-    const RIDATA_SW_CODE = "// Ridata service worker: notification clicks + offline app shell.\n// The app shell (index.html + sw.js) is cached on install so the app\n// page itself loads with no internet. Chat still needs internet \u2014 only\n// the page is served from the cache. The cache name is the version, so\n// an update replaces the old shell.\nvar RIDATA_CACHE = \"ridata-shell-v0827\";\nvar SHELL_URLS = [\"/\", \"/index.html\", \"/sw.js\"];\n\nself.addEventListener(\"install\", function (e) {\n  e.waitUntil(\n    caches.open(RIDATA_CACHE).then(function (cache) {\n      return cache.addAll(SHELL_URLS);\n    }).then(function () { return self.skipWaiting(); })\n  );\n});\n\nself.addEventListener(\"activate\", function (e) {\n  e.waitUntil(\n    caches.keys().then(function (keys) {\n      return Promise.all(keys.filter(function (k) { return k !== RIDATA_CACHE; }).map(function (k) { return caches.delete(k); }));\n    }).then(function () { return self.clients.claim(); })\n  );\n});\n\nself.addEventListener(\"fetch\", function (e) {\n  if (e.request.method !== \"GET\") return;\n  var url = new URL(e.request.url);\n  if (url.origin !== self.location.origin) return;\n  e.respondWith(\n    caches.match(e.request, { ignoreSearch: true }).then(function (hit) {\n      if (hit) return hit;\n      return fetch(e.request).then(function (res) {\n        if (res && res.ok && (url.pathname === \"/\" || url.pathname === \"/index.html\" || url.pathname === \"/sw.js\")) {\n          var copy = res.clone();\n          caches.open(RIDATA_CACHE).then(function (cache) { cache.put(e.request, copy); });\n        }\n        return res;\n      }).catch(function () {\n        return caches.match(\"/index.html\");\n      });\n    })\n  );\n});\n\nself.addEventListener(\"notificationclick\", function (e) {\n  e.notification.close();\n  e.waitUntil(self.clients.matchAll({ type: \"window\", includeUncontrolled: true }).then(function (list) {\n    for (var i = 0; i < list.length; i++) { if (\"focus\" in list[i]) return list[i].focus(); }\n    if (self.clients.openWindow) return self.clients.openWindow(\"./\");\n  }));\n});\n";
+    const RIDATA_SW_CODE = "// Ridata service worker: notification clicks + offline app shell.\n// The app shell (index.html + sw.js) is cached on install so the app\n// page itself loads with no internet. Chat still needs internet \u2014 only\n// the page is served from the cache. The cache name is the version, so\n// an update replaces the old shell.\nvar RIDATA_CACHE = \"ridata-shell-v0828\";\nvar SHELL_URLS = [\"/\", \"/index.html\", \"/sw.js\"];\n\nself.addEventListener(\"install\", function (e) {\n  e.waitUntil(\n    caches.open(RIDATA_CACHE).then(function (cache) {\n      return cache.addAll(SHELL_URLS);\n    }).then(function () { return self.skipWaiting(); })\n  );\n});\n\nself.addEventListener(\"activate\", function (e) {\n  e.waitUntil(\n    caches.keys().then(function (keys) {\n      return Promise.all(keys.filter(function (k) { return k !== RIDATA_CACHE; }).map(function (k) { return caches.delete(k); }));\n    }).then(function () { return self.clients.claim(); })\n  );\n});\n\nself.addEventListener(\"fetch\", function (e) {\n  if (e.request.method !== \"GET\") return;\n  var url = new URL(e.request.url);\n  if (url.origin !== self.location.origin) return;\n  e.respondWith(\n    caches.match(e.request, { ignoreSearch: true }).then(function (hit) {\n      if (hit) return hit;\n      return fetch(e.request).then(function (res) {\n        if (res && res.ok && (url.pathname === \"/\" || url.pathname === \"/index.html\" || url.pathname === \"/sw.js\")) {\n          var copy = res.clone();\n          caches.open(RIDATA_CACHE).then(function (cache) { cache.put(e.request, copy); });\n        }\n        return res;\n      }).catch(function () {\n        return caches.match(\"/index.html\");\n      });\n    })\n  );\n});\n\nself.addEventListener(\"notificationclick\", function (e) {\n  e.notification.close();\n  e.waitUntil(self.clients.matchAll({ type: \"window\", includeUncontrolled: true }).then(function (list) {\n    for (var i = 0; i < list.length; i++) { if (\"focus\" in list[i]) return list[i].focus(); }\n    if (self.clients.openWindow) return self.clients.openWindow(\"./\");\n  }));\n});\n";
     let swRegPromise = null;
 
     function initRidataServiceWorker() {
