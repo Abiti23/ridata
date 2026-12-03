@@ -2472,7 +2472,6 @@
         },
         comingSoonTitle: "Coming soon",
         subDescriptions: {
-          images: "Create and edit everyday images directly from your phone.",
           library: "Your saved notes, translations, and useful guides in one place. Coming soon.",
           explore: "Discover helpful prompts for money, debts, appointments, and reminders. Coming soon."
         },
@@ -2913,7 +2912,6 @@
         },
         comingSoonTitle: "በቅርብ ቀን",
         subDescriptions: {
-          images: "በቀጥታ ከስልክዎ ምስሎችን ይፍጠሩ እና ያስተካክሉ።",
           library: "የተቀመጡ ማስታወሻዎችዎን እና ትርጉሞችዎን በአንድ ቦታ ያግኙ። በቅርብ ቀን።",
           explore: "ለገንዘብ፣ ዕዳ፣ ቀጠሮና ማስታወሻ ጠቃሚ ጥያቄዎችን ያግኙ። በቅርብ ቀን።"
         },
@@ -5941,7 +5939,7 @@
       document.getElementById("reminder-repeat").value = r.repeat || "none";
       renderRepeatDropdown();
       if (r.nodate) {
-        document.getElementById("reminder-date").value = ledgerYmd(r.at);
+        document.getElementById("reminder-date").value = r.at ? ledgerYmd(r.at) : "";
         document.getElementById("reminder-time").value = "";
       } else if (r.at) {
         const d = new Date(r.at);
@@ -6111,15 +6109,18 @@
         date = ledgerYmd(Date.now());
         document.getElementById("reminder-date").value = date;
       }
-      if (!date) { showToast(t.needDateTime); return; }
+      // Editing a reminder that never had a date: a blank date is allowed
+      // and keeps it dateless, so the edit can be saved unchanged.
+      const editingOld = editingReminderId ? ledgerReminders.find(x => x.id === editingReminderId) : null;
+      if (!date && !(editingOld && editingOld.nodate && !editingOld.at)) { showToast(t.needDateTime); return; }
       // An appointment needs a time. A reminder may have no time: it is
       // saved as an all-day item (nodate) and the list shows the date + "no time".
       if (isAppt && !time) { showToast(t.needDateTime); return; }
       if (phone && !/^\+?\d{9,13}$/.test(phone)) { showToast(t.phoneInvalid); return; }
       const nodate = !time;
-      const at = time ? new Date(date + "T" + time).getTime() : new Date(date + "T00:00").getTime();
+      const at = date ? (time ? new Date(date + "T" + time).getTime() : new Date(date + "T00:00").getTime()) : 0;
       if (time && !(at > Date.now())) { showToast(t.pastTime); return; }
-      if (nodate) {
+      if (nodate && date) {
         // Date-only reminder: the day must be today or later, never a past day.
         const dayStart = new Date(date + "T00:00").getTime();
         const todayStart = new Date(new Date().toDateString()).getTime();
@@ -7144,6 +7145,8 @@
     // Display labels for the money entry type, shown on Amharic cards.
     // Only the displayed text changes; the JSON entry_type stays English.
     const ENTRY_TYPE_AM = { sale: "ሽያጭ", expense: "ወጪ", debt: "ዕዳ", payment: "ክፍያ", gift: "ስጦታ" };
+    // Display labels for the money entry category, shown on Amharic cards.
+    const CATEGORY_AM = { food: "ምግብ", transport: "ትራንስፖርት", rent: "ኪራይ", school: "ትምህርት", medicine: "መድሃኒት", clothes: "ልብስ", other: "ሌላ" };
 
     function confirmHeading(c, lang) {
       const a = c.action || {};
@@ -7227,6 +7230,9 @@
         const d = a.data || {};
         if (d.type) lines.push(tCard(lang, "ዓይነት፦ ", "Type: ") + (lang === "am" ? (ENTRY_TYPE_AM[d.type] || d.type) : d.type));
         if (d.amount) lines.push(tCard(lang, "መጠን፦ ", "Amount: ") + ledgerMoney(d.amount));
+        if (d.category) lines.push(tCard(lang, "ምድብ፦ ", "Category: ") + (lang === "am" ? (CATEGORY_AM[d.category] || d.category) : (d.category.charAt(0).toUpperCase() + d.category.slice(1))));
+        if (d.purpose === "shop") lines.push(tCard(lang, "ለሱቅ", "For my shop"));
+        else if (d.purpose === "personal") lines.push(tCard(lang, "ለራስህን/ለራስሽን", "For myself"));
         if (d.person) lines.push(tCard(lang, "ሰው፦ ", "Person: ") + d.person);
         if (d.at) {
           const dt = new Date(Number(d.at));
@@ -8162,7 +8168,7 @@
     // ===== REAL SYSTEM NOTIFICATIONS (Service Worker) =====
     // On https:// (Netlify) a Service Worker shows the notification, so it lands in the phone's notification
     // bar (Android Chrome does not allow `new Notification()`). `new Notification()` stays as a fallback.
-    const RIDATA_SW_CODE = "// Ridata service worker: notification clicks + offline app shell.\n// The app shell (index.html + sw.js) is cached on install so the app\n// page itself loads with no internet. Chat still needs internet \u2014 only\n// the page is served from the cache. The cache name is the version, so\n// an update replaces the old shell.\nvar RIDATA_CACHE = \"ridata-shell-v0828\";\nvar SHELL_URLS = [\"/\", \"/index.html\", \"/sw.js\"];\n\nself.addEventListener(\"install\", function (e) {\n  e.waitUntil(\n    caches.open(RIDATA_CACHE).then(function (cache) {\n      return cache.addAll(SHELL_URLS);\n    }).then(function () { return self.skipWaiting(); })\n  );\n});\n\nself.addEventListener(\"activate\", function (e) {\n  e.waitUntil(\n    caches.keys().then(function (keys) {\n      return Promise.all(keys.filter(function (k) { return k !== RIDATA_CACHE; }).map(function (k) { return caches.delete(k); }));\n    }).then(function () { return self.clients.claim(); })\n  );\n});\n\nself.addEventListener(\"fetch\", function (e) {\n  if (e.request.method !== \"GET\") return;\n  var url = new URL(e.request.url);\n  if (url.origin !== self.location.origin) return;\n  e.respondWith(\n    caches.match(e.request, { ignoreSearch: true }).then(function (hit) {\n      if (hit) return hit;\n      return fetch(e.request).then(function (res) {\n        if (res && res.ok && (url.pathname === \"/\" || url.pathname === \"/index.html\" || url.pathname === \"/sw.js\")) {\n          var copy = res.clone();\n          caches.open(RIDATA_CACHE).then(function (cache) { cache.put(e.request, copy); });\n        }\n        return res;\n      }).catch(function () {\n        return caches.match(\"/index.html\");\n      });\n    })\n  );\n});\n\nself.addEventListener(\"notificationclick\", function (e) {\n  e.notification.close();\n  e.waitUntil(self.clients.matchAll({ type: \"window\", includeUncontrolled: true }).then(function (list) {\n    for (var i = 0; i < list.length; i++) { if (\"focus\" in list[i]) return list[i].focus(); }\n    if (self.clients.openWindow) return self.clients.openWindow(\"./\");\n  }));\n});\n";
+    const RIDATA_SW_CODE = "// Ridata service worker: notification clicks + offline app shell.\n// The app shell (index.html + sw.js) is cached on install so the app\n// page itself loads with no internet. Chat still needs internet \u2014 only\n// the page is served from the cache. The cache name is the version, so\n// an update replaces the old shell.\nvar RIDATA_CACHE = \"ridata-shell-v0830\";\nvar SHELL_URLS = [\"/\", \"/index.html\", \"/sw.js\"];\n\nself.addEventListener(\"install\", function (e) {\n  e.waitUntil(\n    caches.open(RIDATA_CACHE).then(function (cache) {\n      return cache.addAll(SHELL_URLS);\n    }).then(function () { return self.skipWaiting(); })\n  );\n});\n\nself.addEventListener(\"activate\", function (e) {\n  e.waitUntil(\n    caches.keys().then(function (keys) {\n      return Promise.all(keys.filter(function (k) { return k !== RIDATA_CACHE; }).map(function (k) { return caches.delete(k); }));\n    }).then(function () { return self.clients.claim(); })\n  );\n});\n\nself.addEventListener(\"fetch\", function (e) {\n  if (e.request.method !== \"GET\") return;\n  var url = new URL(e.request.url);\n  if (url.origin !== self.location.origin) return;\n  e.respondWith(\n    caches.match(e.request, { ignoreSearch: true }).then(function (hit) {\n      if (hit) return hit;\n      return fetch(e.request).then(function (res) {\n        if (res && res.ok && (url.pathname === \"/\" || url.pathname === \"/index.html\" || url.pathname === \"/sw.js\")) {\n          var copy = res.clone();\n          caches.open(RIDATA_CACHE).then(function (cache) { cache.put(e.request, copy); });\n        }\n        return res;\n      }).catch(function () {\n        return caches.match(\"/index.html\");\n      });\n    })\n  );\n});\n\nself.addEventListener(\"notificationclick\", function (e) {\n  e.notification.close();\n  e.waitUntil(self.clients.matchAll({ type: \"window\", includeUncontrolled: true }).then(function (list) {\n    for (var i = 0; i < list.length; i++) { if (\"focus\" in list[i]) return list[i].focus(); }\n    if (self.clients.openWindow) return self.clients.openWindow(\"./\");\n  }));\n});\n";
     let swRegPromise = null;
 
     function initRidataServiceWorker() {
@@ -9271,7 +9277,12 @@
     }
 
     function formatProDate(ms) {
-      return new Date(ms).toLocaleString(state.lang === "am" ? "am-ET" : [], { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" });
+      const d = new Date(ms);
+      // Amharic mode shows the Ethiopian calendar, like the reminder and
+      // money cards do. The "am-ET" locale only transliterates the
+      // Gregorian month (ዲሴም), so it must not be used here.
+      if (state.lang === "am") return ethiopianDateTimeStr(d);
+      return d.toLocaleString([], { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" });
     }
 
     // When Pro is active, the "Upgrade plan" buttons say "Pro active" instead
