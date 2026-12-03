@@ -1826,7 +1826,7 @@
 
     <div id="report-thanks-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4" style="background-color: var(--overlay-bg);" role="dialog" aria-modal="true" aria-labelledby="report-thanks-text">
       <div class="ask-card w-full max-w-[320px] p-5 flex flex-col items-center gap-4 shadow-2xl text-center">
-        <p id="report-thanks-text" class="text-[15px] font-medium leading-snug" style="color: var(--text-primary);">Thank you for telling us. We are working to improve Ridata.</p>
+        <p id="report-thanks-text" class="text-[15px] font-medium leading-snug" style="color: var(--text-primary);">Thank you for telling us. Your email app should have opened with your report ready to send. If it did not open, your report is saved on this phone.</p>
         <button id="btn-report-thanks-done" type="button" class="px-6 py-2.5 rounded-full text-sm font-semibold"
           style="background-color: var(--text-primary); color: var(--bg-page);">Done</button>
       </div>
@@ -2172,7 +2172,7 @@
           placeholder: "Tell us what went wrong.",
           helper: "Your feedback helps us improve Ridata.",
           send: "Send",
-          thanks: "Thank you for telling us. We are working to improve Ridata.",
+          thanks: "Thank you for telling us. Your email app should have opened with your report ready to send. If it did not open, your report is saved on this phone.",
           done: "Done"
         },
         aboutScreen: {
@@ -2568,7 +2568,7 @@
         emailScreen: {
           title: "ኢሜይል",
           connectFirst: "መጀመሪያ Gmail ያገናኙ",
-          openConnectors: "Connectors",
+          openConnectors: "ግንኙነቶች",
           empty: "የሚታይ ኢሜይል የለም",
           noSubject: "(ርዕስ የለም)",
           loading: "ኢሜይሎችዎን እየጫንኩ ነው…"
@@ -2613,7 +2613,7 @@
           placeholder: "የተፈጠረውን ችግር ይንገሩን።",
           helper: "የእርስዎ አስተያየት ርዳታን እንድናሻሽል ይረዳናል።",
           send: "ላክ",
-          thanks: "ስለነገሩን እናመሰግናለን። ርዳታን ለማሻሻል እየሰራን ነው።",
+          thanks: "ስለነገሩን እናመሰግናለን። ኢሜይልዎን ይላኩ። ሪፖርትዎ በዚህ ስልክ ላይ ተቀምጧል።",
           done: "ተጠናቋል"
         },
         aboutScreen: {
@@ -2746,14 +2746,14 @@
           demoLabel: "DEMO",
           statusIdle: "የማመልከቻ አገናኝ እየጠበቅኩ ነው።",
           statusPaused: "AI ቆሟል። ቁጥጥር መውሰድ ይቻላል።",
-          statusControl: "ቁጥጥሩ በእጅህ ነው። ለመጠቀም አሳሹን ንካ።",
+          statusControl: "ቁጥጥሩ በእጅዎ ነው። ለመጠቀም አሳሹን ንካ።",
           statusSubmitted: "ማስገባቱ ተረጋግጧል። ይህ ዴሞ ብቻ ነው፤ ወደ እውነተኛ ቅጽ ምንም አልተላከም።",
           statusConnecting: "ከቀጥታ አሳሽ ጋር በመገናኘት ላይ...",
           statusUnavailable: "ቀጥታ አሳሹ አሁን አይገኝም።",
           browserPlaceholder: "ቀጥታ አሳሹ እዚህ ይታያል።",
           controlBadgeAi: "AI እየተቆጣጠረ ነው",
-          controlBadgeYou: "ቁጥጥሩ በእጅህ ነው",
-          controlNote: "ቁጥጥሩ በእጅህ ነው። ጥያቄ ለመመለስ ወይም CAPTCHA ለመፍታት በአሳሹ ሳጥን ውስጥ ንካ።",
+          controlBadgeYou: "ቁጥጥሩ በእጅዎ ነው",
+          controlNote: "ቁጥጥሩ በእጅዎ ነው። ጥያቄ ለመመለስ ወይም CAPTCHA ለመፍታት በአሳሹ ሳጥን ውስጥ ንካ።",
           pause: "AI አቁም",
           resume: "AI ቀጥል",
           takeControl: "ቁጥጥር ውሰድ",
@@ -2790,7 +2790,7 @@
           storeTitle: "በዚህ ስልክ ላይ የምናስቀምጠው",
           storeBody: "ውይይቶችዎ፣ ገንዘብዎ እና ማስታወሻዎችዎ፣ እና የላኳቸው የችግር ሪፖርቶች። በዚህ ስልክ ላይ ብቻ ይቀመጣሉ።",
           sentTitle: "ወደ AI ረዳቱ የሚላከው",
-          sentBody: "ጥያቄ ሲጠይቁ የሚጽፏቸው መልእክቶች፣ ከነሱ ጋር ያያያዟቸው ፎቶዎች ወይም ፋይሎች ካሉ እነሱም — እና ገንዘብዎ፣ ማስታወሻዎችዎ፣ ማስታወሻዎ እና Google Sheetsዎም፣ መልስ እንዲሰጥ።",
+          sentBody: "ጥያቄ ሲጠይቁ የሚጽፏቸው መልእክቶች፣ ከነሱ ጋር ያያያዟቸው ፎቶዎች ወይም ፋይሎች ካሉ እነሱም — እና ገንዘብዎ፣ ማስታወሻዎችዎ፣ እውነታዎችዎ እና Google Sheetsዎም፣ መልስ እንዲሰጥ።",
           choicesTitle: "የእርስዎ ምርጫዎች",
           deleteChats: "ሁሉንም ውይይቶቼን አጥፋ",
           deleteAccount: "መለያዬን አጥፋ",
@@ -2831,12 +2831,12 @@
         connectors: "ግንኙነቶች",
         noSettingsFound: "ምንም ቅንብር አልተገኘም",
         connectorsScreen: {
-          intro: "የGoogle መለያዎን ያገናኙ፤ ሪዳታ ሰንጠረዦችንና ሰነዶችን በGoogle Drive ውስጥ ይፈጥራል፤ ኢሜይልችንም ያነባል እና ይልካል፤ ማስታወሻዎችዎን እና ቀጠሮዎችዎንም ወደ Google Calendar ይጨምራል።",
+          intro: "የGoogle መለያዎን ያገናኙ፤ ሪዳታ ሰንጠረዦችንና ሰነዶችን በGoogle Drive ውስጥ ይፈጥራል፤ ኢሜይልዎንም ያነባል እና ይልካል፤ ማስታወሻዎችዎን እና ቀጠሮዎችዎንም ወደ Google Calendar ይጨምራል።",
           note: "አንድ የGoogle መግቢያ Sheets፣ Docs፣ Gmail እና Calendar ያገናኛል። Drive መዳረሻ አማራጭ ነው — ሪዳታ የሚጠይቀው Drive ባህሪ ለመጀመሪያ ጊዜ ሲጠቀሙ ብቻ ነው (ፋይል መፈለግ፣ ፋይሎች መዘርዘር፣ ወይም ፋይል በቴሌግራም መላክ)። አይ ማለት ይችላሉ፤ ሌሎቹ ሁሉ እንደተለመደው ይሰራሉ።",
           cardSheetsDesc: "ቀጥታ የተመን ሉሆችን ይፍጠሩ እና ይላኩ",
           cardDocsDesc: "እውነተኛ ሰነዶችን ይፍጠሩ እና ያደራጁ",
           cardDriveDesc: "ፋይሎችዎን ያግኙ እና ይክፈቱ",
-          cardGmailDesc: "ኢሜይልችን ያንብቡ እና ይላኩ",
+          cardGmailDesc: "ኢሜይልዎን ያንብቡ እና ይላኩ",
           cardCalendarDesc: "ማስታወሻዎች እና ቀጠሮዎች ወደ ካላንደር ይጨምሩ",
           connected: "ተገናኝቷል ✓",
           connect: "አገናኝ",
@@ -3141,8 +3141,12 @@
 
     // Runs fn() up to 3 times, 5 s apart, showing the waiting line for the running kind while retrying.
     // Returns the first success, or the last failure after all attempts.
-    // Total time budget: one message costs at most ~90 s of retries, so a slow
-    // server cannot burn 3 model calls from the shared free quota.
+    // Total time budget: one message costs at most ~90 s of retries. A retry
+    // is a fresh /ask call, so a slow server CAN burn a second model call for
+    // one message: the first attempt may still be running on the server when
+    // the client times out and tries again. That is the price of the Render
+    // wake-up retry — there is no client-side way to tell a waking server
+    // apart from a slow one, so no guard is applied here.
     const RETRY_BUDGET_MS = 90000;
     async function retryBackend(fn) {
       let last = null;
@@ -3165,7 +3169,13 @@
     }
 
     // Sends the user's words to the backend. Never throws: returns { ok, reply } or { ok:false }.
-    function stripPhones(s) { return String(s || "").replace(/\+?\d[\d\s-]{7,}\d/g, "").trim(); }
+    // Only real Ethiopian numbers are stripped: +251 (or 251, or 00251) + 9 digits,
+    // or 10 digits starting with 0 (09..., 07..., 011...). A date (2026-12-03,
+    // 04-12-2026) or a bare reference number (1234567890) has the wrong digit
+    // count or the wrong start, so it is left alone. The character before a
+    // number must not be a digit or a dash, so a date can never be read as
+    // the start of a phone number.
+    function stripPhones(s) { return String(s || "").replace(/(^|[^0-9-])((?:\+|00)?251[\s-]*(?:\d[\s-]*){9}|0\d(?:[\s-]*\d){8})(?!\d)/g, "$1").trim(); }
 
     function buildAskPayload(userText) {
       const chat = (state.chats || []).find(c => c.id === state.activeChatId);
@@ -5108,7 +5118,7 @@
         calendarFailed: "Saved on this phone, but I could not add it to your Google Calendar. Check your Google connection and try again.",
         undo: "Undo", clearDone: "Clear done", doneCleared: "Done items cleared",
         personLabel: "Person (optional)", entryDate: "Date (optional)", futureDate: "That date is in the future",
-        giftLine: "Gift in: {amount}", personalLine: "Personal out: {amount}",
+        giftLine: "Gift in: {amount}", personalLine: "Personal out: {amount}", personalInLine: "Personal in: {amount}",
         dataCorrupt: "Your saved money data could not be read. Nothing was deleted — a backup copy was kept on this phone.",
         memoryOnly: "This phone cannot save data. Everything will be lost when you close the app.",
         exportBeforeLogoutTitle: "Save a copy before you log out?",
@@ -5152,9 +5162,9 @@
         owedHint: "{name} {amount} ዕዳ አለብዎት",
         purposeNeeded: "ይምረጡ፦ ለሱቅ ወይስ ለራስህን/ለራስሽን?",
         calendarFailed: "በዚህ ስልክ ላይ ተቀምጧል፤ ግን ወደ Google Calendar መጨመር አልተቻለም። የGoogle ግንኙነትዎን ያረጋግጡ እና እንደገና ይሞክሩ።",
-        undo: "Undo", clearDone: "የተፈጸሙትን አጽዳ", doneCleared: "የተፈጸሙት ተጽድተዋል",
+        undo: "ቀልብስ", clearDone: "የተፈጸሙትን አጽዳ", doneCleared: "የተፈጸሙት ተጽድተዋል",
         personLabel: "ሰው (ካስፈለገ)", entryDate: "ቀን (ካስፈለገ)", futureDate: "ይህ ቀን ገና አልደረሰም",
-        giftLine: "ስጦታ ገቢ፦ {amount}", personalLine: "ለራስ ወጪ፦ {amount}",
+        giftLine: "ስጦታ ገቢ፦ {amount}", personalLine: "ለራስ ወጪ፦ {amount}", personalInLine: "ለራስ ገቢ፦ {amount}",
         dataCorrupt: "የተቀመጠው የገንዘብ መረጃ ማንበብ አልተቻለም። ምንም አልተሰረዘም — የመጠባበቂያ ቅጂ በዚህ ስልክ ላይ ተቀምጧል።",
         memoryOnly: "ይህ ስልክ መረጃ ማስቀመጥ አይችልም። አፕሊኬሽኑን ሲዘጉ ሁሉም ይጠፋል።",
         exportBeforeLogoutTitle: "መውጣትዎ በፊት ቅጂ ላስቀምጥ?",
@@ -5288,7 +5298,20 @@
 
     function formatReminderWhen(ts, r) {
       // Never show a day or an hour the user did not give.
-      if (r && r.nodate) return tAm("ቀን የለም", "No date") + (r.time ? " · " + r.time : "");
+      // "nodate" means "no time" in the manual form, not "no date": a
+      // reminder saved with a date but no time still has its date (stored
+      // as midnight of that day), so show the date + "no time" — the same
+      // as the chat confirm card. Only a reminder with no date at all
+      // (at = 0, from the server) shows "No date".
+      if (r && r.nodate) {
+        const dd = new Date(ts);
+        if (ts && !isNaN(dd.getTime())) {
+          const dateOnly = state.lang === "am" ? ethiopianDateStr(dd)
+            : dd.toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "short", year: "numeric" });
+          return dateOnly + " · " + tAm("ሰዓት የለም", "no time");
+        }
+        return tAm("ቀን የለም", "No date") + (r.time ? " · " + r.time : "");
+      }
       const d = new Date(ts);
       if (isNaN(d.getTime())) return "";
       // A missing time counts as date-only too (old entries saved before
@@ -5410,20 +5433,27 @@
       // Expenses counts every expense, shop and personal: a purchase "for
       // myself" counts in Expenses, never in the Balance. Balance is the
       // shop profit only (shop money in − shop expenses), so buying a motor
-      // for yourself is never shown as a loss. Gifts and personal spending
-      // show as small lines underneath as the breakdown.
+      // for yourself is never shown as a loss. Money in counts every sale,
+      // a sale "for myself" is not counted in the Balance, but it
+      // is still money in. Gifts and personal money in/out show as small
+      // lines underneath as the breakdown.
       const sales = ledgerShopSum("sale");
+      const allSales = ledgerSum("sale");
       const shopExpenses = ledgerShopSum("expense");
       const expenses = ledgerSum("expense");
       const giftTotal = ledgerSum("gift");
       const personalTotal = ledgerPersonalSum("expense");
+      const personalInTotal = ledgerPersonalSum("sale");
       const owedRows = ledgerOwedRows();
       const owedTotal = ledgerRound(owedRows.reduce((s, r) => s + r[1], 0));
-      document.getElementById("ledger-sum-sales").textContent = ledgerMoney(sales);
+      document.getElementById("ledger-sum-sales").textContent = ledgerMoney(allSales);
       document.getElementById("ledger-sum-expenses").textContent = ledgerMoney(expenses);
       document.getElementById("ledger-sum-profit").textContent = ledgerMoney(sales - shopExpenses);
       document.getElementById("ledger-sum-owed").textContent = ledgerMoney(owedTotal);
-      document.getElementById("ledger-sub-sales").textContent = giftTotal > 0 ? t.giftLine.replace("{amount}", ledgerMoney(giftTotal)) : "";
+      const subSalesParts = [];
+      if (giftTotal > 0) subSalesParts.push(t.giftLine.replace("{amount}", ledgerMoney(giftTotal)));
+      if (personalInTotal > 0) subSalesParts.push(t.personalInLine.replace("{amount}", ledgerMoney(personalInTotal)));
+      document.getElementById("ledger-sub-sales").textContent = subSalesParts.join(" · ");
       document.getElementById("ledger-sub-expenses").textContent = personalTotal > 0 ? t.personalLine.replace("{amount}", ledgerMoney(personalTotal)) : "";
 
       const owedBox = document.getElementById("ledger-owed-list");
@@ -5650,7 +5680,7 @@
       const type = document.getElementById("ledger-type").value;
       const needsPerson = type === "debt" || type === "payment" || type === "gift";
       document.getElementById("ledger-person-wrap").classList.toggle("hidden", !needsPerson);
-      document.getElementById("ledger-phone-wrap").classList.toggle("hidden", type !== "debt");
+      document.getElementById("ledger-phone-wrap").classList.toggle("hidden", !needsPerson);
       document.getElementById("ledger-category-wrap").classList.toggle("hidden", !(type === "sale" || type === "expense"));
       // Shop-or-yourself is asked for money in AND money out: a sale is
       // shop money unless the user says it is for themselves.
@@ -6079,7 +6109,7 @@
       }
       if (!date) { showToast(t.needDateTime); return; }
       // An appointment needs a time. A reminder may have no time: it is
-      // saved as an all-day item (nodate) and the list shows the date only.
+      // saved as an all-day item (nodate) and the list shows the date + "no time".
       if (isAppt && !time) { showToast(t.needDateTime); return; }
       if (phone && !/^\+?\d{9,13}$/.test(phone)) { showToast(t.phoneInvalid); return; }
       const nodate = !time;
@@ -6858,7 +6888,10 @@
           f.status = "error";
           f.error = (T[state.lang] || T.en).connectorsScreen.permissionRevoked;
         } else {
-          f.status = "connect";
+          // Only a missing token means "connect Google": a network or other
+          // failure shows Try again instead, so the button never blames the
+          // Google sign-in when Google is already connected.
+          f.status = googleTokenValid() ? "error" : "connect";
           f.error = googleErrorText(err);
         }
       } finally {
@@ -6877,7 +6910,7 @@
         const box = document.createElement("div");
         box.className = "gfile-wrap";
         let status = f.status;
-        if ((status === "creating" || status === "queued") && !fileBusy.has(f.id)) status = "connect";   // stale after a reload
+        if ((status === "creating" || status === "queued") && !fileBusy.has(f.id)) status = googleTokenValid() ? "error" : "connect";   // stale after a reload: retry, unless the token is actually missing
         const label = isSheet ? "📊 Open in Google Sheets" : "📄 Open in Google Docs";
         if (status === "done" && f.url) {
           const a = document.createElement("a");
@@ -7106,7 +7139,7 @@
     function tCard(lang, am, en) { return lang === "am" ? am : en; }
     // Display labels for the money entry type, shown on Amharic cards.
     // Only the displayed text changes; the JSON entry_type stays English.
-    const ENTRY_TYPE_AM = { sale: "ሽያጭ", expense: "ወጪ", debt: "ዱቤ", payment: "ክፍያ", gift: "ስጦታ" };
+    const ENTRY_TYPE_AM = { sale: "ሽያጭ", expense: "ወጪ", debt: "ዕዳ", payment: "ክፍያ", gift: "ስጦታ" };
 
     function confirmHeading(c, lang) {
       const a = c.action || {};
@@ -7199,7 +7232,7 @@
         const whatLabel = { ledger: tCard(lang, "የገንዘብ መዝገቦች", "My Money records"),
           reminders: tCard(lang, "ማስታወሻዎች", "reminders"), appointments: tCard(lang, "ቀጠሮዎች", "appointments"),
           schedule: tCard(lang, "ማስታወሻዎች እና ቀጠሮዎች", "reminders and appointments"),
-          memory: tCard(lang, "ማስታወሻ", "memories"),
+          memory: tCard(lang, "እውነታዎች", "memories"),
           all: tCard(lang, "የገንዘብ መዝገቦች፣ ማስታወሻዎች እና ቀጠሮዎች", "My Money records, reminders and appointments") }[a.what] || "";
         if (a.count && whatLabel) lines.push(tCard(lang, "ሰርዝ፦ ", "Delete: ") + a.count + " " + whatLabel);
       }
@@ -7393,7 +7426,7 @@
           applyServerActions({ actions: [inner] });
           const d = inner.data || {};
           chat.messages.push({ id: newMsgId(), role: "model",
-            text: tAm("ተቀምጧል፦ ", "Saved: ") + (state.lang === "am" ? (ENTRY_TYPE_AM[d.type] || d.type || "") : (d.type || "")) + " · " + (d.amount || "") + " " + tAm("ETB", "ETB") + (d.person ? " · " + d.person : "") });
+            text: tAm("ተቀምጧል፦ ", "Saved: ") + (state.lang === "am" ? (ENTRY_TYPE_AM[d.type] || d.type || "") : (ltx()[d.type] || d.type || "")) + (d.amount ? " · " + ledgerMoney(d.amount) : "") + (d.person ? " · " + d.person : "") });
         } else if (inner.type === "add_reminder" || inner.type === "set_appointment") {
           applyServerActions({ actions: [inner] });
           const d = inner.data || {};
@@ -7414,7 +7447,7 @@
           const whatLabel = { ledger: tAm("የገንዘብ መዝገቦች", "My Money records"),
             reminders: tAm("ማስታወሻዎች", "reminders"), appointments: tAm("ቀጠሮዎች", "appointments"),
             schedule: tAm("ማስታወሻዎች እና ቀጠሮዎች", "reminders and appointments"),
-            memory: tAm("ማስታወሻ", "memories"),
+            memory: tAm("እውነታዎች", "memories"),
             all: tAm("የገንዘብ መዝገቦች፣ ማስታወሻዎች እና ቀጠሮዎች", "My Money records, reminders and appointments") }[inner.what] || "";
           chat.messages.push({ id: newMsgId(), role: "model",
             text: tAm("ተሰርዟል፦ ", "Deleted: ") + (inner.count || "") + " " + whatLabel });
@@ -8088,7 +8121,7 @@
             errors: { calendar: calendarError, drive: driveError, gmail: (gmail && gmail.error) || false }
           });
           if (!summary) {
-            show("I could not make the summary. Please try again.");
+            show(tAm("ማጠቃለያውን ማዘጋጀት አልቻልኩም። እባክዎ እንደገና ይሞክሩ።", "I could not make the summary. Please try again."));
             continue;
           }
           show(summary);
@@ -8125,7 +8158,7 @@
     // ===== REAL SYSTEM NOTIFICATIONS (Service Worker) =====
     // On https:// (Netlify) a Service Worker shows the notification, so it lands in the phone's notification
     // bar (Android Chrome does not allow `new Notification()`). `new Notification()` stays as a fallback.
-    const RIDATA_SW_CODE = "// Ridata service worker: notification clicks + offline app shell.\n// The app shell (index.html + sw.js) is cached on install so the app\n// page itself loads with no internet. Chat still needs internet \u2014 only\n// the page is served from the cache. The cache name is the version, so\n// an update replaces the old shell.\nvar RIDATA_CACHE = \"ridata-shell-v0823\";\nvar SHELL_URLS = [\"/\", \"/index.html\", \"/sw.js\"];\n\nself.addEventListener(\"install\", function (e) {\n  e.waitUntil(\n    caches.open(RIDATA_CACHE).then(function (cache) {\n      return cache.addAll(SHELL_URLS);\n    }).then(function () { return self.skipWaiting(); })\n  );\n});\n\nself.addEventListener(\"activate\", function (e) {\n  e.waitUntil(\n    caches.keys().then(function (keys) {\n      return Promise.all(keys.filter(function (k) { return k !== RIDATA_CACHE; }).map(function (k) { return caches.delete(k); }));\n    }).then(function () { return self.clients.claim(); })\n  );\n});\n\nself.addEventListener(\"fetch\", function (e) {\n  if (e.request.method !== \"GET\") return;\n  var url = new URL(e.request.url);\n  if (url.origin !== self.location.origin) return;\n  e.respondWith(\n    caches.match(e.request, { ignoreSearch: true }).then(function (hit) {\n      if (hit) return hit;\n      return fetch(e.request).then(function (res) {\n        if (res && res.ok && (url.pathname === \"/\" || url.pathname === \"/index.html\" || url.pathname === \"/sw.js\")) {\n          var copy = res.clone();\n          caches.open(RIDATA_CACHE).then(function (cache) { cache.put(e.request, copy); });\n        }\n        return res;\n      }).catch(function () {\n        return caches.match(\"/index.html\");\n      });\n    })\n  );\n});\n\nself.addEventListener(\"notificationclick\", function (e) {\n  e.notification.close();\n  e.waitUntil(self.clients.matchAll({ type: \"window\", includeUncontrolled: true }).then(function (list) {\n    for (var i = 0; i < list.length; i++) { if (\"focus\" in list[i]) return list[i].focus(); }\n    if (self.clients.openWindow) return self.clients.openWindow(\"./\");\n  }));\n});\n";
+    const RIDATA_SW_CODE = "// Ridata service worker: notification clicks + offline app shell.\n// The app shell (index.html + sw.js) is cached on install so the app\n// page itself loads with no internet. Chat still needs internet \u2014 only\n// the page is served from the cache. The cache name is the version, so\n// an update replaces the old shell.\nvar RIDATA_CACHE = \"ridata-shell-v0827\";\nvar SHELL_URLS = [\"/\", \"/index.html\", \"/sw.js\"];\n\nself.addEventListener(\"install\", function (e) {\n  e.waitUntil(\n    caches.open(RIDATA_CACHE).then(function (cache) {\n      return cache.addAll(SHELL_URLS);\n    }).then(function () { return self.skipWaiting(); })\n  );\n});\n\nself.addEventListener(\"activate\", function (e) {\n  e.waitUntil(\n    caches.keys().then(function (keys) {\n      return Promise.all(keys.filter(function (k) { return k !== RIDATA_CACHE; }).map(function (k) { return caches.delete(k); }));\n    }).then(function () { return self.clients.claim(); })\n  );\n});\n\nself.addEventListener(\"fetch\", function (e) {\n  if (e.request.method !== \"GET\") return;\n  var url = new URL(e.request.url);\n  if (url.origin !== self.location.origin) return;\n  e.respondWith(\n    caches.match(e.request, { ignoreSearch: true }).then(function (hit) {\n      if (hit) return hit;\n      return fetch(e.request).then(function (res) {\n        if (res && res.ok && (url.pathname === \"/\" || url.pathname === \"/index.html\" || url.pathname === \"/sw.js\")) {\n          var copy = res.clone();\n          caches.open(RIDATA_CACHE).then(function (cache) { cache.put(e.request, copy); });\n        }\n        return res;\n      }).catch(function () {\n        return caches.match(\"/index.html\");\n      });\n    })\n  );\n});\n\nself.addEventListener(\"notificationclick\", function (e) {\n  e.notification.close();\n  e.waitUntil(self.clients.matchAll({ type: \"window\", includeUncontrolled: true }).then(function (list) {\n    for (var i = 0; i < list.length; i++) { if (\"focus\" in list[i]) return list[i].focus(); }\n    if (self.clients.openWindow) return self.clients.openWindow(\"./\");\n  }));\n});\n";
     let swRegPromise = null;
 
     function initRidataServiceWorker() {
@@ -9541,7 +9574,9 @@
       const methods = document.getElementById("pay-methods");
       methods.classList.add("hidden");
       methods.classList.remove("flex");
-      document.getElementById("pay-txn-input").value = "";
+      // A rejected code stays in the field so it can be fixed: clearing it
+      // on every Plans visit made the user retype it from the payment message.
+      document.getElementById("pay-txn-input").value = (lastPaymentRejected && lastPaymentRejected.code) || "";
       document.getElementById("pay-error").classList.add("hidden");
       document.getElementById("pay-success").classList.add("hidden");
     }
@@ -9576,8 +9611,6 @@
         sendBtn.style.color = "var(--text-secondary)";
       }
     }
-
-    let pendingReportText = "";
 
     function saveLocalBugReport(reportText) {
       try {
@@ -10750,21 +10783,20 @@
         const textarea = document.getElementById("report-textarea");
         const val = textarea.value.trim();
         if (val.length < 1) return;
-        // Save on the phone with the time, then thank the user. The email app opens only after Done.
+        // Save on the phone with the time, then open the email app with the
+        // report. The thanks only appears after the email is opened: nothing
+        // is promised before the report leaves the phone. If no email app
+        // opens, the report stays saved on this phone (see the thanks text).
         saveLocalBugReport(val);
-        pendingReportText = val;
         closeReportSheet();
+        const subject = encodeURIComponent("Ridata problem report");
+        const body = encodeURIComponent(val);
+        window.location.href = `mailto:${SUPPORT_EMAIL}?subject=${subject}&body=${body}`;
         document.getElementById("report-thanks-modal").classList.remove("hidden");
         document.getElementById("btn-report-thanks-done").focus();
       });
       document.getElementById("btn-report-thanks-done").addEventListener("click", () => {
         document.getElementById("report-thanks-modal").classList.add("hidden");
-        const text = pendingReportText;
-        pendingReportText = "";
-        if (!text) return;
-        const subject = encodeURIComponent("Ridata problem report");
-        const body = encodeURIComponent(text);
-        window.location.href = `mailto:${SUPPORT_EMAIL}?subject=${subject}&body=${body}`;
       });
       document.getElementById("btn-cancel-report").addEventListener("click", closeReportSheet);
       document.getElementById("sheet-report-problem").addEventListener("click", (e) => {

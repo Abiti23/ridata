@@ -3,7 +3,7 @@
 // page itself loads with no internet. Chat still needs internet — only
 // the page is served from the cache. The cache name is the version, so
 // an update replaces the old shell.
-var RIDATA_CACHE = "ridata-shell-v0823";
+var RIDATA_CACHE = "ridata-shell-v0827";
 var SHELL_URLS = ["/", "/index.html", "/sw.js"];
 
 self.addEventListener("install", function (e) {
